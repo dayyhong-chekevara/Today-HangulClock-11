@@ -10,6 +10,10 @@ import SwiftUI
 
 /// Details about this build and its authors, and the language choice.
 struct AboutView: View {
+    private static let downloadPage = URL(
+        string: "https://github.com/dayyhong-chekevara/Today-HangulClock-11/releases/latest"
+    )!
+
     @ObservedObject var settings: ClockSettings
 
     var body: some View {
@@ -25,10 +29,20 @@ struct AboutView: View {
             VStack(spacing: 4) {
                 Text(language.text("버전", "Version") + " " + BuildInfo.version)
                 Text(language.text("최종 빌드", "Built") + ": " + BuildInfo.build)
-                Text(language.text("수정 작성자", "Modified by") + ": chekevara")
-                Text(language.text("원작자", "Original author") + ": MR.LEE (LEE SANG HUN)")
             }
             .font(.subheadline)
+
+            VStack(spacing: 4) {
+                Text(language.text("수정 작성자", "Modified by") + ": chekevara")
+                Link(
+                    language.text("GitHub 다운로드", "Download on GitHub"),
+                    destination: AboutView.downloadPage
+                )
+            }
+            .font(.subheadline)
+
+            Text(language.text("원작자", "Original author") + ": MR.LEE (LEE SANG HUN)")
+                .font(.subheadline)
 
             Text(BuildInfo.copyright)
                 .font(.caption)
