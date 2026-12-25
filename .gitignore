@@ -1,13 +1,4 @@
-
-# widget server build output (created by server/build.sh)
-server/node_modules/
-server/release/node_modules/
-server/release/localnode
-
-# CocoaPods checkout and per-user Xcode state
-Pods/
-xcuserdata/
 .DS_Store
-
-# stray file created by an old widget command (curl -sD -o ...)
-server/-o
+xcuserdata/
+project.xcworkspace/
+build/

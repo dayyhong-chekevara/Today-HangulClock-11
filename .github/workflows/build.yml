@@ -10,56 +10,39 @@ on:
 permissions:
   contents: write
 
+env:
+  NAME: Today-HangulClock-11
+
 jobs:
   build:
-    # Intel runners (macos-15-intel) are scarce and often queue for a long time,
-    # so build on the default Apple Silicon runner and cross-compile for x86_64.
-    # The app bundles the Node binary used for the build (server/release/localnode),
-    # so Node itself must be the x64 build: it runs through Rosetta on this runner.
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install Rosetta
-        run: softwareupdate --install-rosetta --agree-to-license || true
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-          architecture: x64
-
-      - name: Install CocoaPods dependencies
-        run: pod install
-
       - name: Build
         run: |
           xcodebuild \
-            -workspace "Today-HangulClock-11.xcworkspace" \
-            -scheme "Today-HangulClock-11" \
+            -project "$NAME.xcodeproj" \
+            -scheme "$NAME" \
             -configuration Release \
+            -destination "generic/platform=macOS" \
             -derivedDataPath build \
-            ARCHS=x86_64 ONLY_ACTIVE_ARCH=NO \
-            CODE_SIGNING_ALLOWED=NO \
-            CODE_SIGN_IDENTITY="" \
             build
 
       - name: Package
         run: |
-          APP="$(find build/Build/Products/Release -maxdepth 1 -name '*.app' | head -1)"
-          echo "built: $APP"
-          lipo -archs "$APP/Contents/MacOS/"*
-          file "$APP/Contents/Resources/localnode"
-          codesign --force --deep --sign - "$APP"
-          mkdir -p dist
-          ditto -c -k --keepParent "$APP" "dist/Today-HangulClock-11-macos-intel.zip"
+          APP="build/Build/Products/Release/$NAME.app"
+          lipo -archs "$APP/Contents/MacOS/$NAME"
+          codesign --verify --verbose "$APP"
+          ditto -c -k --keepParent "$APP" "$NAME-macos.zip"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: Today-HangulClock-11-macos-intel
-          path: dist/Today-HangulClock-11-macos-intel.zip
+          name: ${{ env.NAME }}-macos
+          path: ${{ env.NAME }}-macos.zip
 
       - name: Publish release (tags only)
         if: startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "${{ github.ref_name }}" dist/Today-HangulClock-11-macos-intel.zip --generate-notes
+        run: gh release create "${{ github.ref_name }}" "$NAME-macos.zip" --generate-notes
