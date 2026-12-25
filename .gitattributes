@@ -1,0 +1,6 @@
+windows/build.bat text eol=crlf
+windows/**/*.cs text eol=crlf
+windows/*.ps1 text eol=crlf
+*.ico binary
+*.png binary
+*.jpg binary
