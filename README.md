@@ -1,5 +1,7 @@
 # Today Hangul Clock
 
+**한국어** | [English](README.en.md)
+
 한글 글자로 시각을 알려 주는 macOS 바탕화면 시계입니다.
 
 ![열두 시 오십이 분을 가리키는 한글 시계](docs/clock.png)
@@ -28,16 +30,6 @@ macOS 11 이상에서 실행됩니다. Intel과 Apple Silicon을 모두 지원�
 | 환경설정 | Mac 부팅 시 자동 시작(macOS 13 이상), 아이콘과 시계의 앞뒤 순서, 문구 내용 |
 
 메뉴는 Mac의 언어가 한국어면 한글로, 그 밖에는 영어로 나옵니다. 정보 창 아래에서 직접 바꿀 수도 있습니다.
-
-## English
-
-A desktop clock for macOS that tells the time by lighting up Korean letters. The picture above reads "twelve fifty-two".
-
-1. Download `Today-HangulClock-11.dmg` from [Releases](https://github.com/dayyhong-chekevara/Today-HangulClock-11/releases/latest) and drag the app to `Applications`.
-2. The app isn't notarized by Apple. If macOS blocks it the first time, go to **System Settings > Privacy & Security** and click **Open Anyway**.
-3. Click the icon in the menu bar to change the theme, size, message, and displays. The menus are in English unless your Mac is set to Korean.
-
-Requires macOS 11 or later. Built for Intel and Apple Silicon; tested on an Intel Mac.
 
 ## 직접 빌드하기
 
