@@ -12,8 +12,7 @@
 #import "HCWidgetsController.h"
 #import "HCWidgetsStore.h"
 #import "HCScreensController.h"
-#import "HCDispatcher.h"
-#import "HCWidgetForScripting.h"
+#import "TodayHangulClock-Swift.h"
 
 @interface TerminationListener: NSObject
 {
@@ -709,19 +708,5 @@ static NSInteger const WIDGET_MENU_ITEM_TAG = 42;
         }
     ];
 }
-
-- (NSArray*)widgetsForScripting
-{
-    NSMutableArray* allWidgets = [NSMutableArray array];
-    for ( NSString* widgetId in [widgets sortedWidgets]) {
-        [allWidgets addObject: [[HCWidgetForScripting alloc]
-                initWithId: widgetId
-                andSettings: [widgets getSettings:widgetId]
-            ]
-        ];
-    }
-    return allWidgets;
-}
-
 
 @end

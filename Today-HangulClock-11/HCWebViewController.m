@@ -7,7 +7,7 @@
  */
 
 #import "HCWebViewController.h"
-#import "HCLocation.h"
+#import "TodayHangulClock-Swift.h"
 
 @implementation HCWebViewController {
     NSURL* url;

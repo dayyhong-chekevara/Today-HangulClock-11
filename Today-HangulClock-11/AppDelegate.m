@@ -10,10 +10,9 @@
 #import "HCWindow.h"
 #import "HCPreferencesController.h"
 #import "HCScreensController.h"
-#import "HCKeyHandler.h"
 #import "HCWidgetsController.h"
 #import "HCWidgetsStore.h"
-#import "HCWebSocket.h"
+#import "TodayHangulClock-Swift.h"
 #import <AppKit/AppKit.h>
 
 @import WebKit;
@@ -47,6 +46,9 @@ int const PORT = 2320;
                                       withString:@"%0A"];
     return output;
 }
+@end
+
+@interface AppDelegate () <HCModifierKeyListener>
 @end
 
 @implementation AppDelegate {
@@ -520,20 +522,6 @@ void wallpaperSettingsChanged(
             ];
         }
     }
-}
-
-#
-# pragma mark script support
-#
-
-- (NSArray*)getWidgets
-{
-   return [widgetsController widgetsForScripting];
-}
-
-- (BOOL)application:(NSApplication *)sender delegateHandlesKey:(NSString *)key
-{
-    return [key isEqualToString:@"widgets"];
 }
 
 @end

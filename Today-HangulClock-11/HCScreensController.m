@@ -7,7 +7,7 @@
  */
 
 #import "HCScreensController.h"
-#import "HCDispatcher.h"
+#import "TodayHangulClock-Swift.h"
 #import "HCScreenChangeListener.h"
 
 int const MAX_DISPLAYS = 42;

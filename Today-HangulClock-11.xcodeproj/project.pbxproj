@@ -9,18 +9,16 @@
 /* Begin PBXBuildFile section */
 		5A5B3D79F0A1A8F4927B7C43 /* libPods-Today-HangulClock-11.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C83FF255E9EC830236A15951 /* libPods-Today-HangulClock-11.a */; };
 		BA14BB271E4A2D1600A9EB37 /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = BA14BB0D1E4A2D1600A9EB37 /* AppDelegate.m */; };
-		BA14BB281E4A2D1600A9EB37 /* HCDispatcher.m in Sources */ = {isa = PBXBuildFile; fileRef = BA14BB0F1E4A2D1600A9EB37 /* HCDispatcher.m */; };
-		BA14BB291E4A2D1600A9EB37 /* HCKeyHandler.m in Sources */ = {isa = PBXBuildFile; fileRef = BA14BB111E4A2D1600A9EB37 /* HCKeyHandler.m */; };
-		BA14BB2A1E4A2D1600A9EB37 /* HCListener.m in Sources */ = {isa = PBXBuildFile; fileRef = BA14BB131E4A2D1600A9EB37 /* HCListener.m */; };
-		BA14BB2B1E4A2D1600A9EB37 /* HCLocation.m in Sources */ = {isa = PBXBuildFile; fileRef = BA14BB151E4A2D1600A9EB37 /* HCLocation.m */; };
-		BA14BB2E1E4A2D1600A9EB37 /* HCRefreshCommand.m in Sources */ = {isa = PBXBuildFile; fileRef = BA14BB1A1E4A2D1600A9EB37 /* HCRefreshCommand.m */; };
+		BA14BB281E4A2D1600A9EB37 /* HCDispatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA14BB0F1E4A2D1600A9EB37 /* HCDispatcher.swift */; };
+		BA14BB291E4A2D1600A9EB37 /* HCKeyHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA14BB111E4A2D1600A9EB37 /* HCKeyHandler.swift */; };
+		BA14BB2A1E4A2D1600A9EB37 /* HCListener.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA14BB131E4A2D1600A9EB37 /* HCListener.swift */; };
+		BA14BB2B1E4A2D1600A9EB37 /* HCLocation.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA14BB151E4A2D1600A9EB37 /* HCLocation.swift */; };
 		BA14BB2F1E4A2D1600A9EB37 /* HCScreensController.m in Sources */ = {isa = PBXBuildFile; fileRef = BA14BB1D1E4A2D1600A9EB37 /* HCScreensController.m */; };
-		BA14BB301E4A2D1600A9EB37 /* HCWebSocket.m in Sources */ = {isa = PBXBuildFile; fileRef = BA14BB1F1E4A2D1600A9EB37 /* HCWebSocket.m */; };
+		BA14BB301E4A2D1600A9EB37 /* HCWebSocket.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA14BB1F1E4A2D1600A9EB37 /* HCWebSocket.swift */; };
 		BA14BB311E4A2D1600A9EB37 /* HCWebViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = BA14BB211E4A2D1600A9EB37 /* HCWebViewController.m */; };
 		BA14BB321E4A2D1600A9EB37 /* HCWidgetsController.m in Sources */ = {isa = PBXBuildFile; fileRef = BA14BB221E4A2D1600A9EB37 /* HCWidgetsController.m */; };
 		BA14BB331E4A2D1600A9EB37 /* HCWidgetsStore.m in Sources */ = {isa = PBXBuildFile; fileRef = BA14BB241E4A2D1600A9EB37 /* HCWidgetsStore.m */; };
 		BA14BB341E4A2D1600A9EB37 /* HCWindow.m in Sources */ = {isa = PBXBuildFile; fileRef = BA14BB261E4A2D1600A9EB37 /* HCWindow.m */; };
-		BA14BB371E4A2D8100A9EB37 /* HCWidgetForScripting.m in Sources */ = {isa = PBXBuildFile; fileRef = BA14BB361E4A2D8100A9EB37 /* HCWidgetForScripting.m */; };
 		BA14BB411E4A2D9F00A9EB37 /* widget-status-hidden.png in Resources */ = {isa = PBXBuildFile; fileRef = BA14BB3D1E4A2D9F00A9EB37 /* widget-status-hidden.png */; };
 		BA14BB421E4A2D9F00A9EB37 /* widget-status-hidden@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = BA14BB3E1E4A2D9F00A9EB37 /* widget-status-hidden@2x.png */; };
 		BA14BB431E4A2D9F00A9EB37 /* widget-status-visible.png in Resources */ = {isa = PBXBuildFile; fileRef = BA14BB3F1E4A2D9F00A9EB37 /* widget-status-visible.png */; };
@@ -65,21 +63,14 @@
 		BA14BB0B1E4A2C3000A9EB37 /* Today-HangulClock-11.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = "Today-HangulClock-11.entitlements"; path = "Today-HangulClock-11/Today-HangulClock-11.entitlements"; sourceTree = SOURCE_ROOT; };
 		BA14BB0C1E4A2D1600A9EB37 /* AppDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AppDelegate.h; path = "Today-HangulClock-11/AppDelegate.h"; sourceTree = SOURCE_ROOT; };
 		BA14BB0D1E4A2D1600A9EB37 /* AppDelegate.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = AppDelegate.m; path = "Today-HangulClock-11/AppDelegate.m"; sourceTree = SOURCE_ROOT; };
-		BA14BB0E1E4A2D1600A9EB37 /* HCDispatcher.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = HCDispatcher.h; path = "Today-HangulClock-11/HCDispatcher.h"; sourceTree = SOURCE_ROOT; };
-		BA14BB0F1E4A2D1600A9EB37 /* HCDispatcher.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = HCDispatcher.m; path = "Today-HangulClock-11/HCDispatcher.m"; sourceTree = SOURCE_ROOT; };
-		BA14BB101E4A2D1600A9EB37 /* HCKeyHandler.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = HCKeyHandler.h; path = "Today-HangulClock-11/HCKeyHandler.h"; sourceTree = SOURCE_ROOT; };
-		BA14BB111E4A2D1600A9EB37 /* HCKeyHandler.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = HCKeyHandler.m; path = "Today-HangulClock-11/HCKeyHandler.m"; sourceTree = SOURCE_ROOT; };
-		BA14BB121E4A2D1600A9EB37 /* HCListener.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = HCListener.h; path = "Today-HangulClock-11/HCListener.h"; sourceTree = SOURCE_ROOT; };
-		BA14BB131E4A2D1600A9EB37 /* HCListener.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = HCListener.m; path = "Today-HangulClock-11/HCListener.m"; sourceTree = SOURCE_ROOT; };
-		BA14BB141E4A2D1600A9EB37 /* HCLocation.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = HCLocation.h; path = "Today-HangulClock-11/HCLocation.h"; sourceTree = SOURCE_ROOT; };
-		BA14BB151E4A2D1600A9EB37 /* HCLocation.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = HCLocation.m; path = "Today-HangulClock-11/HCLocation.m"; sourceTree = SOURCE_ROOT; };
-		BA14BB191E4A2D1600A9EB37 /* HCRefreshCommand.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = HCRefreshCommand.h; path = "Today-HangulClock-11/HCRefreshCommand.h"; sourceTree = SOURCE_ROOT; };
-		BA14BB1A1E4A2D1600A9EB37 /* HCRefreshCommand.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = HCRefreshCommand.m; path = "Today-HangulClock-11/HCRefreshCommand.m"; sourceTree = SOURCE_ROOT; };
+		BA14BB0F1E4A2D1600A9EB37 /* HCDispatcher.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = HCDispatcher.swift; path = "Today-HangulClock-11/HCDispatcher.swift"; sourceTree = SOURCE_ROOT; };
+		BA14BB111E4A2D1600A9EB37 /* HCKeyHandler.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = HCKeyHandler.swift; path = "Today-HangulClock-11/HCKeyHandler.swift"; sourceTree = SOURCE_ROOT; };
+		BA14BB131E4A2D1600A9EB37 /* HCListener.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = HCListener.swift; path = "Today-HangulClock-11/HCListener.swift"; sourceTree = SOURCE_ROOT; };
+		BA14BB151E4A2D1600A9EB37 /* HCLocation.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = HCLocation.swift; path = "Today-HangulClock-11/HCLocation.swift"; sourceTree = SOURCE_ROOT; };
 		BA14BB1B1E4A2D1600A9EB37 /* HCScreenChangeListener.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = HCScreenChangeListener.h; path = "Today-HangulClock-11/HCScreenChangeListener.h"; sourceTree = SOURCE_ROOT; };
 		BA14BB1C1E4A2D1600A9EB37 /* HCScreensController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = HCScreensController.h; path = "Today-HangulClock-11/HCScreensController.h"; sourceTree = SOURCE_ROOT; };
 		BA14BB1D1E4A2D1600A9EB37 /* HCScreensController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = HCScreensController.m; path = "Today-HangulClock-11/HCScreensController.m"; sourceTree = SOURCE_ROOT; };
-		BA14BB1E1E4A2D1600A9EB37 /* HCWebSocket.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = HCWebSocket.h; path = "Today-HangulClock-11/HCWebSocket.h"; sourceTree = SOURCE_ROOT; };
-		BA14BB1F1E4A2D1600A9EB37 /* HCWebSocket.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = HCWebSocket.m; path = "Today-HangulClock-11/HCWebSocket.m"; sourceTree = SOURCE_ROOT; };
+		BA14BB1F1E4A2D1600A9EB37 /* HCWebSocket.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = HCWebSocket.swift; path = "Today-HangulClock-11/HCWebSocket.swift"; sourceTree = SOURCE_ROOT; };
 		BA14BB201E4A2D1600A9EB37 /* HCWebViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = HCWebViewController.h; path = "Today-HangulClock-11/HCWebViewController.h"; sourceTree = SOURCE_ROOT; };
 		BA14BB211E4A2D1600A9EB37 /* HCWebViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = HCWebViewController.m; path = "Today-HangulClock-11/HCWebViewController.m"; sourceTree = SOURCE_ROOT; };
 		BA14BB221E4A2D1600A9EB37 /* HCWidgetsController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = HCWidgetsController.m; path = "Today-HangulClock-11/HCWidgetsController.m"; sourceTree = SOURCE_ROOT; };
@@ -87,8 +78,6 @@
 		BA14BB241E4A2D1600A9EB37 /* HCWidgetsStore.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = HCWidgetsStore.m; path = "Today-HangulClock-11/HCWidgetsStore.m"; sourceTree = SOURCE_ROOT; };
 		BA14BB251E4A2D1600A9EB37 /* HCWindow.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = HCWindow.h; path = "Today-HangulClock-11/HCWindow.h"; sourceTree = SOURCE_ROOT; };
 		BA14BB261E4A2D1600A9EB37 /* HCWindow.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = HCWindow.m; path = "Today-HangulClock-11/HCWindow.m"; sourceTree = SOURCE_ROOT; };
-		BA14BB351E4A2D8100A9EB37 /* HCWidgetForScripting.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = HCWidgetForScripting.h; path = "Today-HangulClock-11/HCWidgetForScripting.h"; sourceTree = SOURCE_ROOT; };
-		BA14BB361E4A2D8100A9EB37 /* HCWidgetForScripting.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = HCWidgetForScripting.m; path = "Today-HangulClock-11/HCWidgetForScripting.m"; sourceTree = SOURCE_ROOT; };
 		BA14BB3D1E4A2D9F00A9EB37 /* widget-status-hidden.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "widget-status-hidden.png"; path = "Today-HangulClock-11/widget-status-hidden.png"; sourceTree = SOURCE_ROOT; };
 		BA14BB3E1E4A2D9F00A9EB37 /* widget-status-hidden@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "widget-status-hidden@2x.png"; path = "Today-HangulClock-11/widget-status-hidden@2x.png"; sourceTree = SOURCE_ROOT; };
 		BA14BB3F1E4A2D9F00A9EB37 /* widget-status-visible.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "widget-status-visible.png"; path = "Today-HangulClock-11/widget-status-visible.png"; sourceTree = SOURCE_ROOT; };
@@ -98,9 +87,9 @@
 		BA14BB491E4A2DC400A9EB37 /* Today-HangulClock-11-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = "Today-HangulClock-11-Info.plist"; path = "Today-HangulClock-11/Today-HangulClock-11-Info.plist"; sourceTree = SOURCE_ROOT; };
 		BA14BB4B1E4A2DCB00A9EB37 /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = "Today-HangulClock-11/main.m"; sourceTree = SOURCE_ROOT; };
 		BA14BB4D1E4A2DD200A9EB37 /* Today-HangulClock-11-Prefix.pch */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = "Today-HangulClock-11-Prefix.pch"; path = "Today-HangulClock-11/Today-HangulClock-11-Prefix.pch"; sourceTree = SOURCE_ROOT; };
+		DA11C10C2026122500000001 /* Today-HangulClock-11-Bridging-Header.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = "Today-HangulClock-11-Bridging-Header.h"; path = "Today-HangulClock-11/Today-HangulClock-11-Bridging-Header.h"; sourceTree = SOURCE_ROOT; };
 		BA14BB4E1E4A2DD900A9EB37 /* geolocation.js */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.javascript; name = geolocation.js; path = "Today-HangulClock-11/geolocation.js"; sourceTree = SOURCE_ROOT; };
 		BA14BB501E4A2DEE00A9EB37 /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = "Today-HangulClock-11/Images.xcassets"; sourceTree = SOURCE_ROOT; };
-		BA14BB521E4A313900A9EB37 /* HCWidgetController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = HCWidgetController.h; path = "Today-HangulClock-11/HCWidgetController.h"; sourceTree = SOURCE_ROOT; };
 		BA14BB541E4A356600A9EB37 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = "Today-HangulClock-11/Base.lproj/MainMenu.xib"; sourceTree = SOURCE_ROOT; };
 		BA8FE1341E4A381C005B9911 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = "Today-HangulClock-11/en.lproj/InfoPlist.strings"; sourceTree = SOURCE_ROOT; };
 		BAF0CB9B1E4A3E6D00CFF3A4 /* HCPreferencesController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = HCPreferencesController.h; path = "Today-HangulClock-11/HCPreferencesController.h"; sourceTree = SOURCE_ROOT; };
@@ -200,22 +189,16 @@
 				BA14BB0B1E4A2C3000A9EB37 /* Today-HangulClock-11.entitlements */,
 				BA14BB0C1E4A2D1600A9EB37 /* AppDelegate.h */,
 				BA14BB0D1E4A2D1600A9EB37 /* AppDelegate.m */,
-				BA14BB0E1E4A2D1600A9EB37 /* HCDispatcher.h */,
-				BA14BB0F1E4A2D1600A9EB37 /* HCDispatcher.m */,
-				BA14BB101E4A2D1600A9EB37 /* HCKeyHandler.h */,
-				BA14BB111E4A2D1600A9EB37 /* HCKeyHandler.m */,
-				BA14BB121E4A2D1600A9EB37 /* HCListener.h */,
-				BA14BB131E4A2D1600A9EB37 /* HCListener.m */,
-				BA14BB141E4A2D1600A9EB37 /* HCLocation.h */,
-				BA14BB151E4A2D1600A9EB37 /* HCLocation.m */,
+				BA14BB0F1E4A2D1600A9EB37 /* HCDispatcher.swift */,
+				BA14BB111E4A2D1600A9EB37 /* HCKeyHandler.swift */,
+				BA14BB131E4A2D1600A9EB37 /* HCListener.swift */,
+				BA14BB151E4A2D1600A9EB37 /* HCLocation.swift */,
 				BA14BB1B1E4A2D1600A9EB37 /* HCScreenChangeListener.h */,
 				BA14BB1C1E4A2D1600A9EB37 /* HCScreensController.h */,
 				BA14BB1D1E4A2D1600A9EB37 /* HCScreensController.m */,
-				BA14BB1E1E4A2D1600A9EB37 /* HCWebSocket.h */,
-				BA14BB1F1E4A2D1600A9EB37 /* HCWebSocket.m */,
+				BA14BB1F1E4A2D1600A9EB37 /* HCWebSocket.swift */,
 				BA14BB201E4A2D1600A9EB37 /* HCWebViewController.h */,
 				BA14BB211E4A2D1600A9EB37 /* HCWebViewController.m */,
-				BA14BB521E4A313900A9EB37 /* HCWidgetController.h */,
 				BA14BB221E4A2D1600A9EB37 /* HCWidgetsController.m */,
 				BA14BB531E4A356600A9EB37 /* MainMenu.xib */,
 				BA14BB231E4A2D1600A9EB37 /* HCWidgetsStore.h */,
@@ -249,6 +232,7 @@
 				BA14BB4B1E4A2DCB00A9EB37 /* main.m */,
 				BA8FE1331E4A381C005B9911 /* InfoPlist.strings */,
 				BA14BB4D1E4A2DD200A9EB37 /* Today-HangulClock-11-Prefix.pch */,
+				DA11C10C2026122500000001 /* Today-HangulClock-11-Bridging-Header.h */,
 				BA14BB4E1E4A2DD900A9EB37 /* geolocation.js */,
 			);
 			name = "Supporting Files";
@@ -257,10 +241,6 @@
 		DC74D0751E1A717800893D53 /* Script Support */ = {
 			isa = PBXGroup;
 			children = (
-				BA14BB351E4A2D8100A9EB37 /* HCWidgetForScripting.h */,
-				BA14BB361E4A2D8100A9EB37 /* HCWidgetForScripting.m */,
-				BA14BB191E4A2D1600A9EB37 /* HCRefreshCommand.h */,
-				BA14BB1A1E4A2D1600A9EB37 /* HCRefreshCommand.m */,
 			);
 			name = "Script Support";
 			sourceTree = "<group>";
@@ -423,20 +403,18 @@
 			buildActionMask = 2147483647;
 			files = (
 				BA14BB271E4A2D1600A9EB37 /* AppDelegate.m in Sources */,
-				BA14BB301E4A2D1600A9EB37 /* HCWebSocket.m in Sources */,
+				BA14BB301E4A2D1600A9EB37 /* HCWebSocket.swift in Sources */,
 				BA14BB341E4A2D1600A9EB37 /* HCWindow.m in Sources */,
 				BA14BB2F1E4A2D1600A9EB37 /* HCScreensController.m in Sources */,
 				BAF0CB9E1E4A3E6D00CFF3A4 /* HCPreferencesController.m in Sources */,
-				BA14BB2A1E4A2D1600A9EB37 /* HCListener.m in Sources */,
-				BA14BB2B1E4A2D1600A9EB37 /* HCLocation.m in Sources */,
+				BA14BB2A1E4A2D1600A9EB37 /* HCListener.swift in Sources */,
+				BA14BB2B1E4A2D1600A9EB37 /* HCLocation.swift in Sources */,
 				BA14BB331E4A2D1600A9EB37 /* HCWidgetsStore.m in Sources */,
 				BA14BB4C1E4A2DCB00A9EB37 /* main.m in Sources */,
 				BA14BB321E4A2D1600A9EB37 /* HCWidgetsController.m in Sources */,
-				BA14BB371E4A2D8100A9EB37 /* HCWidgetForScripting.m in Sources */,
 				BA14BB311E4A2D1600A9EB37 /* HCWebViewController.m in Sources */,
-				BA14BB291E4A2D1600A9EB37 /* HCKeyHandler.m in Sources */,
-				BA14BB281E4A2D1600A9EB37 /* HCDispatcher.m in Sources */,
-				BA14BB2E1E4A2D1600A9EB37 /* HCRefreshCommand.m in Sources */,
+				BA14BB291E4A2D1600A9EB37 /* HCKeyHandler.swift in Sources */,
+				BA14BB281E4A2D1600A9EB37 /* HCDispatcher.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -569,6 +547,11 @@
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 11.0;
 				OTHER_CODE_SIGN_FLAGS = "";
+				SWIFT_OBJC_BRIDGING_HEADER = "Today-HangulClock-11/Today-HangulClock-11-Bridging-Header.h";
+				SWIFT_OBJC_INTERFACE_HEADER_NAME = "TodayHangulClock-Swift.h";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				PRODUCT_MODULE_NAME = TodayHangulClock;
 				PRODUCT_BUNDLE_IDENTIFIER = "io.github.dayyhong-chekevara.Today-HangulClock-11";
 				PRODUCT_NAME = "Today-HangulClock-11";
 				PROVISIONING_PROFILE = "";
@@ -600,6 +583,11 @@
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 11.0;
 				OTHER_CODE_SIGN_FLAGS = "";
+				SWIFT_OBJC_BRIDGING_HEADER = "Today-HangulClock-11/Today-HangulClock-11-Bridging-Header.h";
+				SWIFT_OBJC_INTERFACE_HEADER_NAME = "TodayHangulClock-Swift.h";
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				PRODUCT_MODULE_NAME = TodayHangulClock;
 				PRODUCT_BUNDLE_IDENTIFIER = "io.github.dayyhong-chekevara.Today-HangulClock-11";
 				PRODUCT_NAME = "Today-HangulClock-11";
 				PROVISIONING_PROFILE = "";

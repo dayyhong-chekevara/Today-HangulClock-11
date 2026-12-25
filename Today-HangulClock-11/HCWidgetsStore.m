@@ -7,7 +7,7 @@
  */
 
 #import "HCWidgetsStore.h"
-#import "HCListener.h"
+#import "TodayHangulClock-Swift.h"
 
 
 @implementation HCWidgetsStore {

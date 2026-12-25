@@ -16,6 +16,5 @@
            widgets:(HCWidgetsStore*)theWidgets
            screens:(HCScreensController*)screens;
 - (void)render;
-- (NSArray*)widgetsForScripting;
 
 @end
