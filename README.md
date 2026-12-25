@@ -1,10 +1,12 @@
-# 한글시계 - 오늘도 수고한 당신에게
+# Today-HangulClock-11
+
+오늘도 수고한 당신에게 - 한글 시계
 
 한글 글자로 현재 시각을 알려 주는 macOS 바탕화면 시계입니다. 메뉴 막대에 상주하며, 시계는 바탕화면 아이콘과 창 뒤에 깔립니다.
 
-![한글시계](screenshot/Screen%20Shot%202017-09-29%20at%205.23.39%20PM.png)
+![Today-HangulClock-11](screenshot/Screen%20Shot%202017-09-29%20at%205.23.39%20PM.png)
 
-이 저장소는 [dsa28s/mac-hanguldesktop-clock](https://github.com/dsa28s/mac-hanguldesktop-clock)(2017)을 최신 macOS에서 빌드하고 실행되도록 고친 버전입니다. 수정 내용은 `master` 브랜치에 합쳐져 있습니다.
+공식 이름은 **Today-HangulClock-11**입니다. 이 저장소는 [dsa28s/mac-hanguldesktop-clock](https://github.com/dsa28s/mac-hanguldesktop-clock)(2017)을 최신 macOS에서 빌드하고 실행되도록 고친 버전입니다.
 
 ## 요구 사항
 
@@ -30,7 +32,7 @@ Apple Silicon은 지원하지 않습니다. 프로젝트가 `ARCHS = x86_64`로 
 
 ### 시계 파일
 
-시계 위젯은 `~/Library/Application Support/HangulClock/clocks` 폴더에서 읽습니다. 앱이 시작할 때 번들에 들어 있는 `블랙 한글시계.coffee`, `화이트 한글시계.coffee`를 이 폴더로 복사합니다.
+시계 위젯은 `~/Library/Application Support/Today-HangulClock-11/clocks` 폴더에서 읽습니다. 앱이 시작할 때 번들에 들어 있는 `블랙 한글시계.coffee`, `화이트 한글시계.coffee`를 이 폴더로 복사합니다.
 
 ### 문구
 
@@ -45,25 +47,30 @@ Apple Silicon은 지원하지 않습니다. 프로젝트가 `ARCHS = x86_64`로 
 3. 의존성을 설치하고 빌드합니다.
 
 ```
-git clone https://github.com/dayyhong-chekevara/mac-hanguldesktop-clock.git
-cd mac-hanguldesktop-clock
+git clone https://github.com/dayyhong-chekevara/Today-HangulClock-11.git
+cd Today-HangulClock-11
 pod install
-xcodebuild -workspace "Hangul Clock for Mac.xcworkspace" -scheme "Hangul Clock" \
+xcodebuild -workspace "Today-HangulClock-11.xcworkspace" -scheme "Today-HangulClock-11" \
   -configuration Debug DEVELOPMENT_TEAM=<본인 Team ID> build
 ```
 
-Xcode에서 빌드하려면 `Hangul Clock for Mac.xcworkspace`를 열고 Signing 설정에서 본인 Team을 고르세요. Team ID는 저장소에 넣지 않았습니다.
+Xcode에서 빌드하려면 `Today-HangulClock-11.xcworkspace`를 열고 Signing 설정에서 본인 Team을 고르세요. Team ID는 저장소에 넣지 않았습니다.
 
 빌드할 때 `server/build.sh`가 위젯 서버를 빌드하고, 사용 중인 Node 22 실행 파일을 앱에 `localnode`로 넣습니다. 첫 빌드는 npm 패키지 설치 때문에 몇 분 걸립니다.
 
 ### GitHub Actions 빌드
 
-`.github/workflows/build.yml`이 `master`와 `macos-modernization`에 푸시하거나 Pull Request를 만들 때, 그리고 Actions 탭에서 직접 실행할 때 앱을 빌드합니다. 결과물은 실행 기록의 Artifacts에서 `HangulClock-macos-intel`로 받습니다.
+`.github/workflows/build.yml`이 모든 브랜치에 푸시하거나 Pull Request를 만들 때, 그리고 Actions 탭에서 직접 실행할 때 앱을 빌드합니다. 결과물은 실행 기록의 Artifacts에서 `Today-HangulClock-11-macos-intel`로 받습니다.
 
 - 서명하지 않은 임시(ad-hoc) 서명 빌드입니다. 내려받은 앱이 막히면 `xattr -dr com.apple.quarantine <앱 경로>`를 실행하세요.
 - `v1.0.0`처럼 `v`로 시작하는 태그를 푸시하면 같은 파일이 GitHub Releases에 올라갑니다.
 
 ## 수정한 내용 (원본 대비)
+
+**이름**
+- 앱, 프로젝트, 폴더, 스킴 이름을 `Today-HangulClock-11`로 통일했습니다.
+- 번들 ID는 `io.github.dayyhong-chekevara.Today-HangulClock-11`입니다. 원본(`me.sangs.hangul.coding.mac`)과 달라서 설정, 입력 모니터링 허용, 로그인 시 자동 실행은 처음 한 번 다시 해야 합니다.
+- 설정 폴더도 `~/Library/Application Support/Today-HangulClock-11`으로 바뀌었습니다.
 
 **앱 (Objective-C)**
 - 최소 지원 macOS 10.10 → 11.0, 빌드 아키텍처 x86_64
@@ -94,7 +101,7 @@ Xcode에서 빌드하려면 `Hangul Clock for Mac.xcworkspace`를 열고 Signing
 ## 폴더 구조
 
 ```
-HangulClock/        앱 소스(Objective-C), 시계 위젯(.coffee), 화면 리소스
+Today-HangulClock-11/  앱 소스(Objective-C), 시계 위젯(.coffee), 화면 리소스
 server/             위젯 서버(Übersicht 기반 Node 서버)
   build.sh          서버 빌드와 Node 번들 스크립트
   src/              서버·클라이언트 소스

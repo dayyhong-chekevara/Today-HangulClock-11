@@ -501,8 +501,8 @@ static NSInteger const WIDGET_MENU_ITEM_TAG = 42;
 - (void)restartHangulClockDialog
 {
     NSAlert *alert = [NSAlert new];
-    alert.messageText = @"한글시계 재시작";
-    alert.informativeText = @"설정값을 반영하기 위해 한글시계가 재시작됩니다.";
+    alert.messageText = @"Today-HangulClock-11 재시작";
+    alert.informativeText = @"설정값을 반영하기 위해 앱이 재시작됩니다.";
     [alert addButtonWithTitle:@"확인"];
     
     // There is no window to attach a sheet to (menu bar app), so run modally.

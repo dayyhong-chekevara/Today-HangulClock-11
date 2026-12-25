@@ -174,7 +174,7 @@
     NSArray* urls = [[NSFileManager defaultManager] URLsForDirectory:NSApplicationSupportDirectory
                                                            inDomains:NSUserDomainMask];
     
-    NSURL* defaultDir  = [urls[0] URLByAppendingPathComponent:@"HangulClock/clocks"
+    NSURL* defaultDir  = [urls[0] URLByAppendingPathComponent:@"Today-HangulClock-11/clocks"
                                                   isDirectory:YES];
     
     [self createIfNotExists:defaultDir];

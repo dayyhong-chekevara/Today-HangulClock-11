@@ -2,7 +2,7 @@ name: Build
 
 on:
   push:
-    branches: [master, macos-modernization]
+    branches: ['**']
     tags: ['v*']
   pull_request:
   workflow_dispatch:
@@ -34,8 +34,8 @@ jobs:
       - name: Build
         run: |
           xcodebuild \
-            -workspace "Hangul Clock for Mac.xcworkspace" \
-            -scheme "Hangul Clock" \
+            -workspace "Today-HangulClock-11.xcworkspace" \
+            -scheme "Today-HangulClock-11" \
             -configuration Release \
             -derivedDataPath build \
             ARCHS=x86_64 ONLY_ACTIVE_ARCH=NO \
@@ -51,15 +51,15 @@ jobs:
           file "$APP/Contents/Resources/localnode"
           codesign --force --deep --sign - "$APP"
           mkdir -p dist
-          ditto -c -k --keepParent "$APP" "dist/HangulClock-macos-intel.zip"
+          ditto -c -k --keepParent "$APP" "dist/Today-HangulClock-11-macos-intel.zip"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: HangulClock-macos-intel
-          path: dist/HangulClock-macos-intel.zip
+          name: Today-HangulClock-11-macos-intel
+          path: dist/Today-HangulClock-11-macos-intel.zip
 
       - name: Publish release (tags only)
         if: startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "${{ github.ref_name }}" dist/HangulClock-macos-intel.zip --generate-notes
+        run: gh release create "${{ github.ref_name }}" dist/Today-HangulClock-11-macos-intel.zip --generate-notes
