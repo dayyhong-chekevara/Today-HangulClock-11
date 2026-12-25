@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		5A5B3D79F0A1A8F4927B7C43 /* libPods-Today-HangulClock-11.a in Frameworks */ = {isa = PBXBuildFile; fileRef = "C83FF255E9EC830236A15951 /* libPods-Today-HangulClock-11.a */"; };
+		5A5B3D79F0A1A8F4927B7C43 /* libPods-Today-HangulClock-11.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C83FF255E9EC830236A15951 /* libPods-Today-HangulClock-11.a */; };
 		BA14BB271E4A2D1600A9EB37 /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = BA14BB0D1E4A2D1600A9EB37 /* AppDelegate.m */; };
 		BA14BB281E4A2D1600A9EB37 /* HCDispatcher.m in Sources */ = {isa = PBXBuildFile; fileRef = BA14BB0F1E4A2D1600A9EB37 /* HCDispatcher.m */; };
 		BA14BB291E4A2D1600A9EB37 /* HCKeyHandler.m in Sources */ = {isa = PBXBuildFile; fileRef = BA14BB111E4A2D1600A9EB37 /* HCKeyHandler.m */; };
@@ -27,7 +27,7 @@
 		BA14BB441E4A2D9F00A9EB37 /* widget-status-visible@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = BA14BB401E4A2D9F00A9EB37 /* widget-status-visible@2x.png */; };
 		BA14BB471E4A2DB900A9EB37 /* status-icon.png in Resources */ = {isa = PBXBuildFile; fileRef = BA14BB451E4A2DB900A9EB37 /* status-icon.png */; };
 		BA14BB481E4A2DB900A9EB37 /* status-icon@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = BA14BB461E4A2DB900A9EB37 /* status-icon@2x.png */; };
-		BA14BB4A1E4A2DC400A9EB37 /* Today-HangulClock-11-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = "BA14BB491E4A2DC400A9EB37 /* Today-HangulClock-11-Info.plist */"; };
+		BA14BB4A1E4A2DC400A9EB37 /* Today-HangulClock-11-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = BA14BB491E4A2DC400A9EB37 /* Today-HangulClock-11-Info.plist */; };
 		BA14BB4C1E4A2DCB00A9EB37 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = BA14BB4B1E4A2DCB00A9EB37 /* main.m */; };
 		BA14BB4F1E4A2DD900A9EB37 /* geolocation.js in Resources */ = {isa = PBXBuildFile; fileRef = BA14BB4E1E4A2DD900A9EB37 /* geolocation.js */; };
 		BA14BB511E4A2DEE00A9EB37 /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BA14BB501E4A2DEE00A9EB37 /* Images.xcassets */; };
@@ -297,7 +297,7 @@
 			);
 			name = "Today-HangulClock-11";
 			productName = "Today-HangulClock-11";
-			productReference = "DC43AD7C17EC2D9500241CC2 /* Today-HangulClock-11.app */";
+			productReference = DC43AD7C17EC2D9500241CC2 /* Today-HangulClock-11.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -549,7 +549,7 @@
 		};
 		DC43ADAE17EC2D9500241CC2 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = "92B61EE616C777066D6501DD /* Pods-Today-HangulClock-11.debug.xcconfig */";
+			baseConfigurationReference = 92B61EE616C777066D6501DD /* Pods-Today-HangulClock-11.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_OBJC_ARC = YES;
@@ -580,7 +580,7 @@
 		};
 		DC43ADAF17EC2D9500241CC2 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = "444513248B124B89FC347776 /* Pods-Today-HangulClock-11.release.xcconfig */";
+			baseConfigurationReference = 444513248B124B89FC347776 /* Pods-Today-HangulClock-11.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_OBJC_ARC = YES;
