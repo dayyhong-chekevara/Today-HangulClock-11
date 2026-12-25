@@ -132,7 +132,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func makeSettingsWindow() -> NSWindow {
         let window = NSWindow(contentViewController: NSHostingController(
-            rootView: SettingsView(settings: settings)
+            rootView: SettingsView(settings: settings) { [weak self] in
+                self?.settingsWindow?.close()
+            }
         ))
         window.title = "환경설정"
         window.styleMask = [.titled, .closable]

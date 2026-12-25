@@ -13,7 +13,10 @@ import Cocoa
 enum AboutPanel {
     static func show() {
         NSApp.activate(ignoringOtherApps: true)
-        NSApp.orderFrontStandardAboutPanel(options: [.credits: credits()])
+        NSApp.orderFrontStandardAboutPanel(options: [
+            .applicationName: "Today Hangul Clock",
+            .credits: credits()
+        ])
     }
 
     private static func credits() -> NSAttributedString {

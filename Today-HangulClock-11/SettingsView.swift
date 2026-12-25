@@ -11,6 +11,8 @@ import SwiftUI
 /// Titles on the left, the options with their explanations on the right.
 struct SettingsView: View {
     @ObservedObject var settings: ClockSettings
+    let close: () -> Void
+
     @State private var startsAtLogin = LoginItem.isEnabled
     @State private var loginProblem: String?
 
@@ -50,6 +52,14 @@ struct SettingsView: View {
                     비워 두면 이름과 기본 문구를 보여 줍니다. \
                     줄을 바꾸려면 \\n 을 입력하세요.
                     """)
+            }
+            Divider()
+
+            // changes apply right away, so there is nothing left to save
+            HStack {
+                Spacer()
+                Button("확인", action: close)
+                    .keyboardShortcut(.defaultAction)
             }
         }
         .padding(20)
