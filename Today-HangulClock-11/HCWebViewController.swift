@@ -55,7 +55,7 @@ final class HCWebViewController: NSObject {
     }
 
     func redraw(after delay: TimeInterval) {
-        perform(#selector(redraw), with: nil, afterDelay: delay)
+        perform(#selector(redraw as () -> Void), with: nil, afterDelay: delay)
     }
 
     func destroy() {
