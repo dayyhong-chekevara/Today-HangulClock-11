@@ -41,6 +41,10 @@ jobs:
             echo "::error::버전은 3.0.1 같은 형식이어야 합니다"
             exit 1
           fi
+          if ! [ -s RELEASE_NOTES.md ]; then
+            echo "::error::RELEASE_NOTES.md가 비어 있습니다"
+            exit 1
+          fi
           if gh release view "v$VERSION" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
             echo "::error::$VERSION 은 이미 배포했습니다. 새 번호를 적어 주세요"
             exit 1
