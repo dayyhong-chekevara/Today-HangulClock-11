@@ -71,6 +71,7 @@ jobs:
             pgrep -x "$NAME" > /dev/null || { echo "::error::app quit ($1)"; exit 1; }
             ps -o rss= -p "$(pgrep -x "$NAME")" | awk -v n="$1" '{ print n ": " int($1 / 1024) " MB" }'
             screencapture -x "screenshots/$1.png" || true
+            swift tests/check-clock.swift "$NAME" "$1"
             killall "$NAME"
             sleep 2
           }
