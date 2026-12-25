@@ -22,7 +22,14 @@ final class ClockView: NSView {
         static let spaceAboveBottomMessage: CGFloat = 80
         static let sideMessageWidth: CGFloat = 400
         static let sideMessageOffset: CGFloat = 245
+        static let margin: CGFloat = 10
     }
+
+    private static let letterFont = font("AppleSDGothicNeo-Light", weight: .light)
+    private static let messageFont = font("AppleSDGothicNeo-Thin", weight: .ultraLight)
+
+    /// The part of the screen that the clock may use
+    var availableSize = NSSize.zero
 
     private let settings: ClockSettings
 
@@ -38,6 +45,23 @@ final class ClockView: NSView {
 
     override var isFlipped: Bool { return true }
 
+    /// The size that just fits the clock and its message. Everything is placed
+    /// relative to the center, so there is as much room on opposite sides.
+    var fittingClockSize: NSSize {
+        var content = faceRect()
+        if let message = settings.message {
+            content = content.union(messageRect(for: messageText(message)))
+        }
+
+        let scale = settings.size.scale
+        let halfWidth = max(-content.minX, content.maxX) + Layout.margin
+        let halfHeight = max(-content.minY, content.maxY) + Layout.margin
+        return NSSize(
+            width: min(ceil(halfWidth * scale) * 2, availableSize.width),
+            height: min(ceil(halfHeight * scale) * 2, availableSize.height)
+        )
+    }
+
     override func draw(_ dirtyRect: NSRect) {
         NSGraphicsContext.saveGraphicsState()
         defer { NSGraphicsContext.restoreGraphicsState() }
@@ -47,24 +71,33 @@ final class ClockView: NSView {
         transform.scale(by: settings.size.scale)
         transform.concat()
 
-        let message = settings.message
-        let center = faceCenter(hasMessage: message != nil)
-        let face = NSRect(
+        let face = faceRect()
+        drawCorners(of: face)
+        drawLetters(in: face)
+        if let message = settings.message {
+            let text = messageText(message)
+            text.draw(
+                with: messageRect(for: text),
+                options: ClockView.messageOptions,
+                context: nil
+            )
+        }
+    }
+
+    // MARK: layout, at 100% and relative to the center
+
+    private func faceRect() -> NSRect {
+        let center = faceCenter()
+        return NSRect(
             x: center.x - Layout.faceSize / 2,
             y: center.y - Layout.faceSize / 2,
             width: Layout.faceSize,
             height: Layout.faceSize
         )
-
-        drawCorners(of: face)
-        drawLetters(in: face)
-        if let message = message {
-            drawMessage(message, around: face)
-        }
     }
 
-    private func faceCenter(hasMessage: Bool) -> NSPoint {
-        guard hasMessage else { return .zero }
+    private func faceCenter() -> NSPoint {
+        guard settings.message != nil else { return .zero }
 
         switch settings.messagePosition {
         case .top: return NSPoint(x: 0, y: 77.5)
@@ -73,6 +106,65 @@ final class ClockView: NSView {
         case .right: return NSPoint(x: -230, y: 0)
         }
     }
+
+    private static let messageOptions: NSString.DrawingOptions = [
+        .usesLineFragmentOrigin, .usesFontLeading
+    ]
+
+    private func messageText(_ message: String) -> NSAttributedString {
+        let style = NSMutableParagraphStyle()
+        style.alignment = .center
+        return NSAttributedString(string: message, attributes: [
+            .font: ClockView.messageFont,
+            .foregroundColor: settings.theme.color,
+            .paragraphStyle: style
+        ])
+    }
+
+    private func messageRect(for text: NSAttributedString) -> NSRect {
+        let isBeside = settings.messagePosition == .left
+            || settings.messagePosition == .right
+        let maxWidth = isBeside
+            ? Layout.sideMessageWidth
+            : max(Layout.faceSize, availableSize.width / settings.size.scale - 80)
+        let textSize = text.boundingRect(
+            with: NSSize(width: maxWidth, height: .greatestFiniteMagnitude),
+            options: ClockView.messageOptions,
+            context: nil
+        ).size
+        // a bit wider, so that rounding can't break the lines differently
+        let size = NSSize(
+            width: min(ceil(textSize.width) + 4, maxWidth),
+            height: ceil(textSize.height)
+        )
+
+        let face = faceRect()
+        let center: NSPoint
+        switch settings.messagePosition {
+        case .top:
+            center = NSPoint(
+                x: 0,
+                y: face.minY - Layout.spaceBelowTopMessage - size.height / 2
+            )
+        case .bottom:
+            center = NSPoint(
+                x: 0,
+                y: face.maxY + Layout.spaceAboveBottomMessage + size.height / 2
+            )
+        case .left:
+            center = NSPoint(x: -Layout.sideMessageOffset, y: 0)
+        case .right:
+            center = NSPoint(x: Layout.sideMessageOffset, y: 0)
+        }
+        return NSRect(
+            x: center.x - size.width / 2,
+            y: center.y - size.height / 2,
+            width: size.width,
+            height: size.height
+        )
+    }
+
+    // MARK: drawing
 
     private func drawCorners(of face: NSRect) {
         let length = Layout.cornerLength
@@ -92,18 +184,17 @@ final class ClockView: NSView {
     }
 
     private func drawLetters(in face: NSRect) {
-        let font = ClockView.font("AppleSDGothicNeo-Light", weight: .light)
         let shadow = NSShadow()
         shadow.shadowOffset = NSSize(width: 1, height: -1)
         shadow.shadowBlurRadius = 0
         shadow.shadowColor = NSColor(white: 105 / 255, alpha: 0.4)
 
         let dim: [NSAttributedString.Key: Any] = [
-            .font: font,
+            .font: ClockView.letterFont,
             .foregroundColor: settings.theme.color.withAlphaComponent(0.2)
         ]
         let bright: [NSAttributedString.Key: Any] = [
-            .font: font,
+            .font: ClockView.letterFont,
             .foregroundColor: settings.theme.color,
             .shadow: shadow
         ]
@@ -127,52 +218,6 @@ final class ClockView: NSView {
                 ))
             }
         }
-    }
-
-    private func drawMessage(_ message: String, around face: NSRect) {
-        let style = NSMutableParagraphStyle()
-        style.alignment = .center
-        let text = NSAttributedString(string: message, attributes: [
-            .font: ClockView.font("AppleSDGothicNeo-Thin", weight: .ultraLight),
-            .foregroundColor: settings.theme.color,
-            .paragraphStyle: style
-        ])
-
-        let isBeside = settings.messagePosition == .left
-            || settings.messagePosition == .right
-        let width = isBeside
-            ? Layout.sideMessageWidth
-            : max(Layout.faceSize, bounds.width / settings.size.scale - 80)
-        let options: NSString.DrawingOptions = [.usesLineFragmentOrigin, .usesFontLeading]
-        let height = ceil(text.boundingRect(
-            with: NSSize(width: width, height: .greatestFiniteMagnitude),
-            options: options,
-            context: nil
-        ).height)
-
-        let origin: NSPoint
-        switch settings.messagePosition {
-        case .top:
-            origin = NSPoint(
-                x: -width / 2,
-                y: face.minY - Layout.spaceBelowTopMessage - height
-            )
-        case .bottom:
-            origin = NSPoint(
-                x: -width / 2,
-                y: face.maxY + Layout.spaceAboveBottomMessage
-            )
-        case .left:
-            origin = NSPoint(x: -Layout.sideMessageOffset - width / 2, y: -height / 2)
-        case .right:
-            origin = NSPoint(x: Layout.sideMessageOffset - width / 2, y: -height / 2)
-        }
-
-        text.draw(
-            with: NSRect(origin: origin, size: NSSize(width: width, height: height)),
-            options: options,
-            context: nil
-        )
     }
 
     private static func font(_ name: String, weight: NSFont.Weight) -> NSFont {

@@ -41,10 +41,7 @@ final class ClockWindows {
             windows.append(makeWindow())
         }
         for (window, screen) in zip(windows, screens) {
-            // everything below the menu bar
-            var frame = screen.frame
-            frame.size.height = screen.visibleFrame.maxY - frame.minY
-            window.setFrame(frame, display: false)
+            window.setFrame(frame(of: window, on: screen), display: false)
             window.level = windowLevel()
             window.orderFrontRegardless()
         }
@@ -74,6 +71,23 @@ final class ClockWindows {
             // none of them is connected right now
             return selected.isEmpty ? main : selected
         }
+    }
+
+    /// Only as big as the clock (a window for the whole screen takes several
+    /// times the memory), in the middle of the area below the menu bar.
+    private func frame(of window: NSWindow, on screen: NSScreen) -> NSRect {
+        var area = screen.frame
+        area.size.height = screen.visibleFrame.maxY - area.minY
+        guard let clock = window.contentView as? ClockView else { return area }
+
+        clock.availableSize = area.size
+        let size = clock.fittingClockSize
+        return NSRect(
+            x: area.midX.rounded(.down) - size.width / 2,
+            y: area.midY.rounded(.down) - size.height / 2,
+            width: size.width,
+            height: size.height
+        )
     }
 
     /// Always above the wallpaper and below the windows of other apps

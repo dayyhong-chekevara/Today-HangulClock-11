@@ -4,7 +4,7 @@
 
 A desktop clock for macOS that tells the time in Korean letters.
 
-![A grid of Korean letters, lit up to read "twelve fifty-two"](docs/clock.png)
+![A grid of Korean letters, lit up to read "twelve fifty-two"](docs/clock.jpg)
 
 It sits quietly on your desktop, and every minute the matching letters light up. The picture above reads "열두 시 오십이 분", which means 12:52. At midnight and noon it lights up "자정" (midnight) and "정오" (noon).
 

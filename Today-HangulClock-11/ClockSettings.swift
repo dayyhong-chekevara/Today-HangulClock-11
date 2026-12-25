@@ -181,7 +181,9 @@ final class ClockSettings: ObservableObject {
 
         // next to the clock there is only room for short lines
         let isBeside = messagePosition == .left || messagePosition == .right
-        return NSFullUserName() + (isBeside ? "\n" : " ") + "오늘도 수고한 당신에게"
+        return [NSFullUserName(), "오늘도 수고한 당신에게"]
+            .filter { !$0.isEmpty }
+            .joined(separator: isBeside ? "\n" : " ")
     }
 
     func toggleDisplay(_ name: String) {

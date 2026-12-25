@@ -90,6 +90,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             name: .NSSystemTimeZoneDidChange,
             object: nil
         )
+        // macOS may slow the timer down while the clock is completely covered
+        center.addObserver(
+            self,
+            selector: #selector(minutePassed),
+            name: NSWindow.didChangeOcclusionStateNotification,
+            object: nil
+        )
         NSWorkspace.shared.notificationCenter.addObserver(
             self,
             selector: #selector(timeChanged),

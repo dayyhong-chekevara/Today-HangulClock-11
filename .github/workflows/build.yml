@@ -3,6 +3,7 @@ name: Build
 on:
   push:
     branches: [master]
+    paths-ignore: ["**.md", "docs/**"]
   pull_request:
   workflow_dispatch:
     inputs:
@@ -33,9 +34,15 @@ jobs:
 
       - name: Check version
         if: env.VERSION != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
             echo "::error::버전은 3.0.1 같은 형식이어야 합니다"
+            exit 1
+          fi
+          if gh release view "v$VERSION" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            echo "::error::$VERSION 은 이미 배포했습니다. 새 번호를 적어 주세요"
             exit 1
           fi
 
@@ -51,6 +58,36 @@ jobs:
             HC_BUILD_DATE="$(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')" \
             HC_BUILD_COMMIT="$(git rev-parse --short HEAD)" \
             build
+
+      # the clock must appear and keep running with different settings
+      - name: Smoke test
+        run: |
+          APP="$PWD/build/Build/Products/Release/$NAME.app"
+          ID="$(defaults read "$APP/Contents/Info" CFBundleIdentifier)"
+          mkdir screenshots
+          check() {
+            open "$APP"
+            sleep 6
+            pgrep -x "$NAME" > /dev/null || { echo "::error::app quit ($1)"; exit 1; }
+            ps -o rss= -p "$(pgrep -x "$NAME")" | awk -v n="$1" '{ print n ": " int($1 / 1024) " MB" }'
+            screencapture -x "screenshots/$1.png" || true
+            killall "$NAME"
+            sleep 2
+          }
+          check default
+          defaults write "$ID" messageDirection right
+          defaults write "$ID" clockZoom percent75
+          defaults write "$ID" theme black
+          check right-75-black
+          defaults write "$ID" messageDirection bottom
+          defaults write "$ID" customMessage 'Hello\nWorld'
+          defaults write "$ID" clockZoom percent50
+          check bottom-50-custom
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: screenshots
+          path: screenshots
 
       - name: Package
         run: |
