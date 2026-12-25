@@ -35,7 +35,9 @@ final class StatusMenu: NSObject, NSMenuDelegate {
         let settings = self.settings
         menu.removeAllItems()
 
-        menu.addItem(header("오늘도 수고한 당신에게"))
+        menu.addItem(ActionMenuItem("Today-HangulClock-11") {
+            AboutPanel.show()
+        })
         menu.addItem(.separator())
         menu.addItem(ActionMenuItem("한글시계 정보") {
             AboutPanel.show()

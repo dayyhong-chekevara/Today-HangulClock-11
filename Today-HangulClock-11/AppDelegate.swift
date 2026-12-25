@@ -32,7 +32,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var minuteTimer: Timer?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        NSApp.setActivationPolicy(.accessory)
+        quitOtherCopies()
         NSApp.mainMenu = makeMainMenu()
 
         clocks = ClockWindows(settings: settings)
@@ -50,6 +50,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         observeSystem()
         displaysChanged()
         timeChanged()
+    }
+
+    /// Another copy (or the app under its old name) would draw a second clock.
+    private func quitOtherCopies() {
+        let current = NSRunningApplication.current
+        let identifiers = [Bundle.main.bundleIdentifier, "me.sangs.hangul.coding.mac"]
+        for identifier in identifiers.compactMap({ $0 }) {
+            let copies = NSRunningApplication.runningApplications(
+                withBundleIdentifier: identifier
+            )
+            for copy in copies where copy != current {
+                copy.terminate()
+            }
+        }
     }
 
     private func observeSystem() {

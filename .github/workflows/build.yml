@@ -2,7 +2,7 @@ name: Build
 
 on:
   push:
-    branches: ['**']
+    branches: [master]
     tags: ['v*']
   pull_request:
   workflow_dispatch:
@@ -10,14 +10,20 @@ on:
 permissions:
   contents: write
 
+# only the newest commit of a branch needs a build
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
 env:
   NAME: Today-HangulClock-11
 
 jobs:
   build:
     runs-on: macos-latest
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Build
         run: |
@@ -38,7 +44,7 @@ jobs:
           codesign --verify --verbose "$APP"
           ditto -c -k --keepParent "$APP" "$NAME-macos.zip"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: ${{ env.NAME }}-macos
           path: ${{ env.NAME }}-macos.zip

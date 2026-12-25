@@ -25,7 +25,7 @@ cd Today-HangulClock-11
 
 ### GitHub Actions
 
-푸시하거나 Pull Request를 만들면 자동으로 빌드합니다. 결과물은 실행 기록의 Artifacts에서 `Today-HangulClock-11-macos`로 받습니다. `v3.0.0`처럼 `v`로 시작하는 태그를 푸시하면 GitHub Releases에도 올라갑니다.
+`master`에 푸시하거나 Pull Request를 만들면 자동으로 빌드합니다. Actions 탭 > Build > **Run workflow**로 직접 실행할 수도 있습니다. 결과물은 실행 기록의 Artifacts에서 `Today-HangulClock-11-macos`로 받습니다. `v3.0.0`처럼 `v`로 시작하는 태그를 푸시하면 GitHub Releases에도 올라갑니다.
 
 공증받지 않은 빌드라서 내려받은 앱이 막히면 `xattr -dr com.apple.quarantine <앱 경로>`를 실행하세요.
 
@@ -37,7 +37,7 @@ cd Today-HangulClock-11
 - **시계 크기**: 50% / 75% / 100%
 - **문구**: 위치(위, 아래, 왼쪽, 오른쪽)와 표시 여부
 - **디스플레이**: 시계를 보여 줄 화면
-- **환경설정**: 자동 시작(macOS 13 이상), 시계를 아이콘 뒤에 둘지 앞에 둘지, 문구 내용
+- **환경설정**: Mac 부팅 시 자동 시작(macOS 13 이상), 바탕화면 아이콘을 가리지 않기, 문구 내용과 위치
 - **한글시계 정보**: 버전, 최종 빌드 시각, 제작자
 
 권한은 필요 없습니다.

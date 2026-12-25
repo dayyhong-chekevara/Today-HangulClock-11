@@ -8,38 +8,52 @@
 
 import SwiftUI
 
+/// Titles on the left, the options with their explanations on the right.
 struct SettingsView: View {
     @ObservedObject var settings: ClockSettings
     @State private var startsAtLogin = LoginItem.isEnabled
     @State private var loginProblem: String?
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 18) {
+        VStack(alignment: .leading, spacing: 16) {
             if LoginItem.isSupported {
-                option(description: loginDescription) {
-                    Toggle("Mac을 켜면 자동으로 시작", isOn: startsAtLoginBinding)
+                row("Mac 부팅 시") {
+                    Toggle("자동으로 시작할게요!", isOn: startsAtLoginBinding)
+                    explanation(loginExplanation)
                 }
                 Divider()
             }
 
-            option(description: """
-                켜면 시계가 바탕화면 아이콘 뒤에 놓입니다. 끄면 아이콘 앞에 보입니다. \
-                어느 쪽이든 클릭은 바탕화면으로 전달됩니다.
-                """) {
-                Toggle("시계를 바탕화면 아이콘 뒤에 두기", isOn: $settings.isBehindIcons)
+            row("호환성") {
+                Toggle("바탕화면 아이콘을 가리지 않기", isOn: $settings.isBehindIcons)
+                explanation("""
+                    켜면 아이콘이 시계 위로 올라오고, 끄면 시계가 아이콘 위에 보입니다. \
+                    어느 쪽이든 아이콘은 그대로 클릭할 수 있습니다.
+                    """)
             }
             Divider()
 
-            option(description: """
-                비워 두면 이름과 기본 문구를 보여 줍니다. 줄을 바꾸려면 \\n 을 입력하세요. \
-                위치는 메뉴의 '문구'에서 바꿉니다.
-                """) {
-                Text("문구")
-                TextField("오늘도 수고한 당신에게", text: $settings.customMessage)
+            row("문구") {
+                Toggle("시계 옆에 문구 보이기", isOn: $settings.showsMessage)
+                Group {
+                    Picker("문구 위치", selection: $settings.messagePosition) {
+                        ForEach(MessagePosition.allCases) { position in
+                            Text(position.title).tag(position)
+                        }
+                    }
+                    .pickerStyle(SegmentedPickerStyle())
+                    .labelsHidden()
+                    TextField("오늘도 수고한 당신에게", text: $settings.customMessage)
+                }
+                .disabled(!settings.showsMessage)
+                explanation("""
+                    비워 두면 이름과 기본 문구를 보여 줍니다. \
+                    줄을 바꾸려면 \\n 을 입력하세요.
+                    """)
             }
         }
         .padding(20)
-        .frame(width: 400)
+        .frame(width: 440)
         .fixedSize(horizontal: false, vertical: true)
         .onReceive(NotificationCenter.default.publisher(
             for: NSApplication.didBecomeActiveNotification
@@ -59,7 +73,7 @@ struct SettingsView: View {
         )
     }
 
-    private var loginDescription: String {
+    private var loginExplanation: String {
         if LoginItem.needsApproval {
             return "시스템 설정 > 일반 > 로그인 항목에서 이 앱을 허용해 주세요."
         }
@@ -69,16 +83,23 @@ struct SettingsView: View {
         return "로그인하면 시계가 자동으로 나타납니다. 앱을 옮기면 다시 켜야 합니다."
     }
 
-    private func option<Content: View>(
-        description: String,
+    private func row<Content: View>(
+        _ title: String,
         @ViewBuilder content: () -> Content
     ) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            content()
-            Text(description)
-                .font(.caption)
-                .foregroundColor(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
+        HStack(alignment: .firstTextBaseline, spacing: 12) {
+            Text(title)
+                .frame(width: 80, alignment: .trailing)
+            VStack(alignment: .leading, spacing: 8) {
+                content()
+            }
         }
+    }
+
+    private func explanation(_ text: String) -> some View {
+        Text(text)
+            .font(.caption)
+            .foregroundColor(.secondary)
+            .fixedSize(horizontal: false, vertical: true)
     }
 }
