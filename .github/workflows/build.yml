@@ -146,6 +146,8 @@ jobs:
           if ($app.HasExited) { Write-Host "::error::app quit"; exit 1 }
           $app.Refresh()
           Write-Host "memory $([int]($app.WorkingSet64 / 1MB)) MB"
+          windows/build/check.exe order
+          if ($LASTEXITCODE) { exit 1 }
           # like Win+D: the clock must stay on the desktop
           (New-Object -ComObject Shell.Application).ToggleDesktop()
           Start-Sleep 3

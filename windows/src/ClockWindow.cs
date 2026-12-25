@@ -8,7 +8,6 @@ using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
-using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
 namespace HangulClock
@@ -17,50 +16,20 @@ namespace HangulClock
     /// A transparent window on the desktop, behind all other windows. Clicks go
     /// through to the desktop.
     /// </summary>
-    sealed class ClockWindow : Form
+    sealed class ClockWindow : NativeWindow, IDisposable
     {
-        public ClockWindow()
+        readonly IntPtr desktop;
+
+        public ClockWindow(IntPtr desktop)
         {
-            FormBorderStyle = FormBorderStyle.None;
-            ShowInTaskbar = false;
-            StartPosition = FormStartPosition.Manual;
-            AutoScaleMode = AutoScaleMode.None;
-            Text = "Today Hangul Clock";
+            this.desktop = desktop;
+            CreateHandle(Native.DesktopWindow("Today Hangul Clock", desktop));
         }
 
-        protected override CreateParams CreateParams
+        /// <summary>False after the desktop was closed or replaced</summary>
+        public bool BelongsTo(IntPtr currentDesktop)
         {
-            get
-            {
-                CreateParams parameters = base.CreateParams;
-                parameters.ExStyle |= Native.WS_EX_LAYERED | Native.WS_EX_TRANSPARENT
-                    | Native.WS_EX_TOOLWINDOW | Native.WS_EX_NOACTIVATE;
-                return parameters;
-            }
-        }
-
-        protected override bool ShowWithoutActivation
-        {
-            get { return true; }
-        }
-
-        protected override void OnHandleCreated(EventArgs e)
-        {
-            base.OnHandleCreated(e);
-            Native.AttachToDesktop(Handle);
-        }
-
-        protected override void WndProc(ref Message message)
-        {
-            if (message.Msg == Native.WM_WINDOWPOSCHANGING)
-            {
-                // never in front of another window
-                var position = (Native.WindowPos)message.GetLParam(typeof(Native.WindowPos));
-                position.InsertAfter = Native.HWND_BOTTOM;
-                position.Flags &= ~Native.SWP_NOZORDER;
-                Marshal.StructureToPtr(position, message.LParam, false);
-            }
-            base.WndProc(ref message);
+            return Handle != IntPtr.Zero && desktop == currentDesktop;
         }
 
         public void Draw(ClockSettings settings, Screen screen)
@@ -71,12 +40,16 @@ namespace HangulClock
 
             using (Bitmap picture = ClockRenderer.Render(settings, DateTime.Now, scale, area.Size))
             {
-                var position = new Point(
+                Native.SetPicture(Handle, picture, new Point(
                     center.X - picture.Width / 2, center.Y - picture.Height / 2
-                );
-                Bounds = new Rectangle(position, picture.Size);
-                Native.SetPicture(Handle, picture, position);
+                ));
             }
+            Native.ShowInFrontOf(desktop, Handle);
+        }
+
+        public void Dispose()
+        {
+            DestroyHandle();
         }
     }
 
@@ -107,29 +80,23 @@ namespace HangulClock
         public void Update()
         {
             Screen[] screens = ScreensWithClock();
+            IntPtr desktop = Native.FindDesktop();
 
-            // the desktop owns the windows and takes them along when it restarts
-            windows.RemoveAll(window => window.IsDisposed);
-            while (windows.Count > screens.Length)
+            // the desktop takes its windows along when it closes
+            if (windows.Any(window => !window.BelongsTo(desktop))) RemoveFrom(0);
+            RemoveFrom(screens.Length);
+            while (windows.Count < screens.Length) windows.Add(new ClockWindow(desktop));
+
+            for (int i = 0; i < screens.Length; i++) windows[i].Draw(settings, screens[i]);
+        }
+
+        void RemoveFrom(int index)
+        {
+            while (windows.Count > index)
             {
                 windows[windows.Count - 1].Dispose();
                 windows.RemoveAt(windows.Count - 1);
             }
-            while (windows.Count < screens.Length) windows.Add(new ClockWindow());
-
-            for (int i = 0; i < screens.Length; i++)
-            {
-                windows[i].Draw(settings, screens[i]);
-                if (!windows[i].Visible) windows[i].Show();
-            }
-        }
-
-        /// <summary>Creates all windows again, after the desktop was restarted.</summary>
-        public void Recreate()
-        {
-            foreach (ClockWindow window in windows) window.Dispose();
-            windows.Clear();
-            Update();
         }
 
         Screen[] ScreensWithClock()

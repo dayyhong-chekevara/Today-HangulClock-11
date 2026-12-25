@@ -47,7 +47,7 @@ namespace HangulClock
         {
             clocks = new ClockWindows(settings);
             settings.Changed += (sender, e) => clocks.Update();
-            desktopListener = new DesktopListener(clocks.Recreate);
+            desktopListener = new DesktopListener(clocks.Update);
 
             menu.Opening += (sender, e) =>
             {

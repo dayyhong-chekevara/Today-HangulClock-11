@@ -8,32 +8,25 @@ using System;
 using System.Drawing;
 using System.Drawing.Imaging;
 using System.Runtime.InteropServices;
+using System.Windows.Forms;
 
 namespace HangulClock
 {
     /// <summary>Windows functions that .NET doesn't provide.</summary>
     static class Native
     {
-        public const int WM_WINDOWPOSCHANGING = 0x46;
-        public const int WM_MOUSEACTIVATE = 0x21;
-        public const int WS_EX_TRANSPARENT = 0x20;
-        public const int WS_EX_TOOLWINDOW = 0x80;
-        public const int WS_EX_LAYERED = 0x80000;
-        public const int WS_EX_NOACTIVATE = 0x8000000;
-        public const int SWP_NOZORDER = 0x4;
-        public static readonly IntPtr HWND_BOTTOM = new IntPtr(1);
-
-        const int GWLP_HWNDPARENT = -8;
+        const int WS_POPUP = unchecked((int)0x80000000);
+        const int WS_EX_TRANSPARENT = 0x20;
+        const int WS_EX_TOOLWINDOW = 0x80;
+        const int WS_EX_LAYERED = 0x80000;
+        const int WS_EX_NOACTIVATE = 0x8000000;
+        const int GW_HWNDPREV = 3;
+        const int SWP_NOSIZE = 0x1;
+        const int SWP_NOMOVE = 0x2;
+        const int SWP_NOZORDER = 0x4;
+        const int SWP_NOACTIVATE = 0x10;
+        const int SWP_SHOWWINDOW = 0x40;
         const int ULW_ALPHA = 2;
-
-        [StructLayout(LayoutKind.Sequential)]
-        public struct WindowPos
-        {
-            public IntPtr Window;
-            public IntPtr InsertAfter;
-            public int X, Y, Width, Height;
-            public int Flags;
-        }
 
         [StructLayout(LayoutKind.Sequential, Pack = 1)]
         struct BlendFunction
@@ -70,11 +63,16 @@ namespace HangulClock
         [DllImport("user32.dll")]
         static extern IntPtr GetShellWindow();
 
-        [DllImport("user32.dll", EntryPoint = "SetWindowLong")]
-        static extern int SetWindowLong32(IntPtr window, int index, int value);
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+        static extern IntPtr FindWindowEx(
+            IntPtr parent, IntPtr previous, string className, string title);
 
-        [DllImport("user32.dll", EntryPoint = "SetWindowLongPtr")]
-        static extern IntPtr SetWindowLong64(IntPtr window, int index, IntPtr value);
+        [DllImport("user32.dll")]
+        static extern IntPtr GetWindow(IntPtr window, int relation);
+
+        [DllImport("user32.dll")]
+        static extern bool SetWindowPos(
+            IntPtr window, IntPtr insertAfter, int x, int y, int width, int height, int flags);
 
         [DllImport("user32.dll")]
         static extern IntPtr MonitorFromPoint(Point point, int flags);
@@ -83,16 +81,54 @@ namespace HangulClock
         static extern int GetDpiForMonitor(IntPtr monitor, int type, out uint x, out uint y);
 
         /// <summary>
-        /// Makes the desktop the owner of a window: it then always stays above the
-        /// desktop, also when the user shows the desktop with Win+D.
+        /// The window with the desktop icons. It is the shell window, or another one
+        /// after Windows has animated the wallpaper.
         /// </summary>
-        public static void AttachToDesktop(IntPtr window)
+        public static IntPtr FindDesktop()
         {
-            IntPtr desktop = GetShellWindow();
-            if (desktop == IntPtr.Zero) return;
+            const string icons = "SHELLDLL_DefView";
+            IntPtr shell = GetShellWindow();
+            if (shell != IntPtr.Zero
+                && FindWindowEx(shell, IntPtr.Zero, icons, null) != IntPtr.Zero)
+            {
+                return shell;
+            }
 
-            if (IntPtr.Size == 8) SetWindowLong64(window, GWLP_HWNDPARENT, desktop);
-            else SetWindowLong32(window, GWLP_HWNDPARENT, desktop.ToInt32());
+            IntPtr worker = IntPtr.Zero;
+            do
+            {
+                worker = FindWindowEx(IntPtr.Zero, worker, "WorkerW", null);
+                if (worker != IntPtr.Zero
+                    && FindWindowEx(worker, IntPtr.Zero, icons, null) != IntPtr.Zero)
+                {
+                    return worker;
+                }
+            } while (worker != IntPtr.Zero);
+            return shell;
+        }
+
+        /// <summary>
+        /// For a transparent window that clicks go through. The desktop owns it, so it
+        /// comes along when the user shows the desktop with Win+D.
+        /// </summary>
+        public static CreateParams DesktopWindow(string title, IntPtr desktop)
+        {
+            return new CreateParams
+            {
+                Caption = title,
+                Parent = desktop,
+                Style = WS_POPUP,
+                ExStyle = WS_EX_LAYERED | WS_EX_TRANSPARENT | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE
+            };
+        }
+
+        /// <summary>Shows a window right in front of the desktop, behind everything else.</summary>
+        public static void ShowInFrontOf(IntPtr desktop, IntPtr window)
+        {
+            int flags = SWP_NOSIZE | SWP_NOMOVE | SWP_NOACTIVATE | SWP_SHOWWINDOW;
+            IntPtr inFront = GetWindow(desktop, GW_HWNDPREV);
+            if (inFront == window) flags |= SWP_NOZORDER;
+            SetWindowPos(window, inFront, 0, 0, 0, 0, flags);
         }
 
         /// <summary>Shows a picture with transparency as the content of a layered window.</summary>

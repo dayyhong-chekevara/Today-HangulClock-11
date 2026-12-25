@@ -10,6 +10,7 @@ namespace HangulClock
     /// <summary>
     /// Checks the clock. "check drawing FOLDER" draws it with many settings and
     /// "check times" lists the lit cells of every minute, both without the app.
+    /// "check order" makes sure that the running clock is right in front of the desktop,
     /// "check running FOLDER" looks at the clock of the running app on the screen.
     /// </summary>
     static class Check
@@ -37,9 +38,6 @@ namespace HangulClock
         [DllImport("user32.dll", CharSet = CharSet.Unicode)]
         static extern int GetClassName(IntPtr window, StringBuilder name, int length);
 
-        [DllImport("user32.dll", CharSet = CharSet.Unicode)]
-        static extern int GetWindowText(IntPtr window, StringBuilder text, int length);
-
         static int failures;
 
         static int Main(string[] arguments)
@@ -49,6 +47,7 @@ namespace HangulClock
                 case "times": Times(); break;
                 case "drawing": Drawing(arguments[1]); break;
                 case "running": Running(arguments[1]); break;
+                case "order": Order(); break;
             }
             return failures == 0 ? 0 : 1;
         }
@@ -124,6 +123,32 @@ namespace HangulClock
             return right < 0 ? Rectangle.Empty : Rectangle.FromLTRB(left, top, right + 1, bottom + 1);
         }
 
+        static void Order()
+        {
+            IntPtr clock = FindWindow(null, "Today Hangul Clock");
+            IntPtr desktop = Native.FindDesktop();
+            IntPtr inFrontOfDesktop = IntPtr.Zero;
+            IntPtr previous = IntPtr.Zero;
+            EnumWindows((window, parameter) =>
+            {
+                Rect place;
+                if (!IsWindowVisible(window) || !GetWindowRect(window, out place)) return true;
+
+                if (window == desktop) inFrontOfDesktop = previous;
+                previous = window;
+                var name = new StringBuilder(200);
+                GetClassName(window, name, name.Capacity);
+                Console.WriteLine(
+                    "  {0} {1},{2} {3}x{4}{5}", name, place.Left, place.Top,
+                    place.Right - place.Left, place.Bottom - place.Top,
+                    window == clock ? " <- clock" : window == desktop ? " <- desktop" : ""
+                );
+                return true;
+            }, IntPtr.Zero);
+            if (clock == IntPtr.Zero) Fail("no clock window");
+            else if (inFrontOfDesktop != clock) Fail("the clock isn't right in front of the desktop");
+        }
+
         static void Running(string folder)
         {
             Directory.CreateDirectory(folder);
@@ -140,21 +165,6 @@ namespace HangulClock
             Rectangle bounds = Rectangle.FromLTRB(rect.Left, rect.Top, rect.Right, rect.Bottom);
             Rectangle screen = System.Windows.Forms.Screen.PrimaryScreen.Bounds;
             Console.WriteLine("screen {0}, clock {1}", screen, bounds);
-            Console.WriteLine("visible windows, front to back:");
-            EnumWindows((other, parameter) =>
-            {
-                Rect place;
-                var name = new StringBuilder(200);
-                var title = new StringBuilder(200);
-                if (!IsWindowVisible(other) || !GetWindowRect(other, out place)) return true;
-                GetClassName(other, name, name.Capacity);
-                GetWindowText(other, title, title.Capacity);
-                Console.WriteLine(
-                    "  window {0} \"{1}\" {2},{3} {4}x{5}", name, title, place.Left, place.Top,
-                    place.Right - place.Left, place.Bottom - place.Top
-                );
-                return true;
-            }, IntPtr.Zero);
             using (var picture = new Bitmap(screen.Width, screen.Height))
             using (Graphics graphics = Graphics.FromImage(picture))
             {
