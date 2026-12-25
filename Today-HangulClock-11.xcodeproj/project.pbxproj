@@ -7,8 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		DA11C10C2026122500001002 /* AboutPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA11C10C2026122500001001 /* AboutPanel.swift */; };
+		DA11C10C2026122500001002 /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA11C10C2026122500001001 /* AboutView.swift */; };
 		DA11C10C202612250000000C /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA11C10C2026122500000001 /* AppDelegate.swift */; };
+		DA11C10C2026122500001005 /* AppLanguage.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA11C10C2026122500001004 /* AppLanguage.swift */; };
 		DA11C10C202612250000000D /* ClockFace.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA11C10C2026122500000002 /* ClockFace.swift */; };
 		DA11C10C202612250000000E /* ClockSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA11C10C2026122500000003 /* ClockSettings.swift */; };
 		DA11C10C202612250000000F /* ClockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA11C10C2026122500000004 /* ClockView.swift */; };
@@ -22,9 +23,10 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		DA11C10C2026122500001001 /* AboutPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AboutPanel.swift"; sourceTree = "<group>"; };
+		DA11C10C2026122500001001 /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AboutView.swift"; sourceTree = "<group>"; };
 		DA11C10C2026122500001003 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Info.plist"; sourceTree = "<group>"; };
 		DA11C10C2026122500000001 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppDelegate.swift"; sourceTree = "<group>"; };
+		DA11C10C2026122500001004 /* AppLanguage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppLanguage.swift"; sourceTree = "<group>"; };
 		DA11C10C2026122500000002 /* ClockFace.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ClockFace.swift"; sourceTree = "<group>"; };
 		DA11C10C2026122500000003 /* ClockSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ClockSettings.swift"; sourceTree = "<group>"; };
 		DA11C10C2026122500000004 /* ClockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ClockView.swift"; sourceTree = "<group>"; };
@@ -60,8 +62,9 @@
 		DA11C10C2026122500000019 /* Today-HangulClock-11 */ = {
 			isa = PBXGroup;
 			children = (
-				DA11C10C2026122500001001 /* AboutPanel.swift */,
+				DA11C10C2026122500001001 /* AboutView.swift */,
 				DA11C10C2026122500000001 /* AppDelegate.swift */,
+				DA11C10C2026122500001004 /* AppLanguage.swift */,
 				DA11C10C2026122500000002 /* ClockFace.swift */,
 				DA11C10C2026122500000003 /* ClockSettings.swift */,
 				DA11C10C2026122500000004 /* ClockView.swift */,
@@ -150,8 +153,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				DA11C10C2026122500001002 /* AboutPanel.swift in Sources */,
+				DA11C10C2026122500001002 /* AboutView.swift in Sources */,
 				DA11C10C202612250000000C /* AppDelegate.swift in Sources */,
+				DA11C10C2026122500001005 /* AppLanguage.swift in Sources */,
 				DA11C10C202612250000000D /* ClockFace.swift in Sources */,
 				DA11C10C202612250000000E /* ClockSettings.swift in Sources */,
 				DA11C10C202612250000000F /* ClockView.swift in Sources */,

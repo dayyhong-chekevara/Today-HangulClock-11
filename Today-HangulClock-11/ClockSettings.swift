@@ -15,10 +15,10 @@ enum ClockTheme: String, CaseIterable, Identifiable {
 
     var id: String { return rawValue }
 
-    var title: String {
+    func title(in language: AppLanguage) -> String {
         switch self {
-        case .black: return "블랙 한글시계"
-        case .white: return "화이트 한글시계"
+        case .black: return language.text("블랙 한글시계", "Black")
+        case .white: return language.text("화이트 한글시계", "White")
         }
     }
 
@@ -62,12 +62,12 @@ enum MessagePosition: String, CaseIterable, Identifiable {
 
     var id: String { return rawValue }
 
-    var title: String {
+    func title(in language: AppLanguage) -> String {
         switch self {
-        case .top: return "위"
-        case .bottom: return "아래"
-        case .left: return "왼쪽"
-        case .right: return "오른쪽"
+        case .top: return language.text("위", "Above")
+        case .bottom: return language.text("아래", "Below")
+        case .left: return language.text("왼쪽", "Left")
+        case .right: return language.text("오른쪽", "Right")
         }
     }
 }
@@ -81,6 +81,7 @@ enum DisplayMode: String {
 /// The user's options, saved whenever they change.
 final class ClockSettings: ObservableObject {
     private enum Key {
+        static let language = "language"
         static let theme = "theme"
         static let size = "clockZoom"
         static let isHidden = "clockHidden"
@@ -93,6 +94,17 @@ final class ClockSettings: ObservableObject {
     }
 
     private let defaults: UserDefaults
+
+    @Published var language: AppLanguage {
+        didSet {
+            // keep following the system unless the user wants the other one
+            if language == .system {
+                defaults.removeObject(forKey: Key.language)
+            } else {
+                defaults.set(language.rawValue, forKey: Key.language)
+            }
+        }
+    }
 
     @Published var theme: ClockTheme {
         didSet { defaults.set(theme.rawValue, forKey: Key.theme) }
@@ -138,6 +150,9 @@ final class ClockSettings: ObservableObject {
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
 
+        language = AppLanguage(
+            rawValue: defaults.string(forKey: Key.language) ?? ""
+        ) ?? .system
         theme = ClockTheme(rawValue: defaults.string(forKey: Key.theme) ?? "") ?? .white
         size = ClockSize(rawValue: defaults.string(forKey: Key.size) ?? "") ?? .large
         isHidden = defaults.bool(forKey: Key.isHidden)

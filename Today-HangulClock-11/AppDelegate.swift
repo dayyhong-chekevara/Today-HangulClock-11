@@ -27,6 +27,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private let settings = ClockSettings()
     private var clocks: ClockWindows?
     private var statusMenu: StatusMenu?
+    private var aboutWindow: NSWindow?
     private var settingsWindow: NSWindow?
     private var settingsObserver: AnyCancellable?
     private var minuteTimer: Timer?
@@ -36,15 +37,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         NSApp.mainMenu = makeMainMenu()
 
         clocks = ClockWindows(settings: settings)
-        statusMenu = StatusMenu(settings: settings) { [weak self] in
-            self?.showSettings()
-        }
+        statusMenu = StatusMenu(
+            settings: settings,
+            showAbout: { [weak self] in self?.showAbout() },
+            showSettings: { [weak self] in self?.showSettings() }
+        )
 
         // objectWillChange fires before the change, so handle it a bit later
         settingsObserver = settings.objectWillChange
             .receive(on: DispatchQueue.main)
             .sink { [weak self] _ in
                 self?.clocks?.update()
+                self?.updateTitles()
             }
 
         observeSystem()
@@ -123,35 +127,53 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         clocks?.redraw()
     }
 
-    private func showSettings() {
-        let window = settingsWindow ?? makeSettingsWindow()
-        settingsWindow = window
-        NSApp.activate(ignoringOtherApps: true)
-        window.makeKeyAndOrderFront(nil)
+    private func showAbout() {
+        let window = aboutWindow ?? makeWindow(AboutView(settings: settings))
+        aboutWindow = window
+        show(window)
     }
 
-    private func makeSettingsWindow() -> NSWindow {
-        let window = NSWindow(contentViewController: NSHostingController(
-            rootView: SettingsView(settings: settings) { [weak self] in
+    private func showSettings() {
+        let window = settingsWindow ?? makeWindow(
+            SettingsView(settings: settings) { [weak self] in
                 self?.settingsWindow?.close()
             }
-        ))
-        window.title = "환경설정"
+        )
+        settingsWindow = window
+        show(window)
+    }
+
+    private func makeWindow<Content: View>(_ content: Content) -> NSWindow {
+        let window = NSWindow(
+            contentViewController: NSHostingController(rootView: content)
+        )
         window.styleMask = [.titled, .closable]
         window.isReleasedWhenClosed = false
         window.center()
         return window
     }
 
+    private func show(_ window: NSWindow) {
+        updateTitles()
+        NSApp.activate(ignoringOtherApps: true)
+        window.makeKeyAndOrderFront(nil)
+    }
+
+    private func updateTitles() {
+        let language = settings.language
+        aboutWindow?.title = language.text("한글시계 정보", "About")
+        settingsWindow?.title = language.text("환경설정", "Settings")
+    }
+
     /// Never visible (the app only has a menu bar item), but it provides the
     /// keyboard shortcuts for the settings window.
     private func makeMainMenu() -> NSMenu {
-        let edit = NSMenu(title: "편집")
-        edit.addItem(withTitle: "오려두기", action: #selector(NSText.cut(_:)), keyEquivalent: "x")
-        edit.addItem(withTitle: "복사하기", action: #selector(NSText.copy(_:)), keyEquivalent: "c")
-        edit.addItem(withTitle: "붙여넣기", action: #selector(NSText.paste(_:)), keyEquivalent: "v")
-        edit.addItem(withTitle: "전체 선택", action: #selector(NSText.selectAll(_:)), keyEquivalent: "a")
-        edit.addItem(withTitle: "닫기", action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w")
+        let edit = NSMenu(title: "Edit")
+        edit.addItem(withTitle: "Cut", action: #selector(NSText.cut(_:)), keyEquivalent: "x")
+        edit.addItem(withTitle: "Copy", action: #selector(NSText.copy(_:)), keyEquivalent: "c")
+        edit.addItem(withTitle: "Paste", action: #selector(NSText.paste(_:)), keyEquivalent: "v")
+        edit.addItem(withTitle: "Select All", action: #selector(NSText.selectAll(_:)), keyEquivalent: "a")
+        edit.addItem(withTitle: "Close", action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w")
 
         let main = NSMenu()
         // the first item is always the application menu

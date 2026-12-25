@@ -12,13 +12,19 @@ import Cocoa
 @MainActor
 final class StatusMenu: NSObject, NSMenuDelegate {
     private let settings: ClockSettings
+    private let showAbout: () -> Void
     private let showSettings: () -> Void
     private let statusItem = NSStatusBar.system.statusItem(
         withLength: NSStatusItem.squareLength
     )
 
-    init(settings: ClockSettings, showSettings: @escaping () -> Void) {
+    init(
+        settings: ClockSettings,
+        showAbout: @escaping () -> Void,
+        showSettings: @escaping () -> Void
+    ) {
         self.settings = settings
+        self.showAbout = showAbout
         self.showSettings = showSettings
         super.init()
 
@@ -33,36 +39,41 @@ final class StatusMenu: NSObject, NSMenuDelegate {
 
     func menuNeedsUpdate(_ menu: NSMenu) {
         let settings = self.settings
+        let language = settings.language
         menu.removeAllItems()
 
-        menu.addItem(ActionMenuItem("Today Hangul Clock") {
-            AboutPanel.show()
-        })
+        menu.addItem(ActionMenuItem("Today Hangul Clock", handler: showAbout))
         menu.addItem(.separator())
 
-        menu.addItem(header("시계 테마"))
+        menu.addItem(header(language.text("시계 테마", "Clock Theme")))
         for theme in ClockTheme.allCases {
             menu.addItem(ActionMenuItem(
-                theme.title,
+                theme.title(in: language),
                 checked: !settings.isHidden && settings.theme == theme
             ) {
                 settings.theme = theme
                 settings.isHidden = false
             })
         }
-        menu.addItem(ActionMenuItem("시계 숨기기", checked: settings.isHidden) {
+        menu.addItem(ActionMenuItem(
+            language.text("시계 숨기기", "Hide Clock"),
+            checked: settings.isHidden
+        ) {
             settings.isHidden.toggle()
         })
         menu.addItem(.separator())
 
-        menu.addItem(submenu("시계 크기", sizeItems()))
-        menu.addItem(submenu("문구", messageItems()))
-        menu.addItem(submenu("디스플레이", displayItems()))
+        menu.addItem(submenu(language.text("시계 크기", "Clock Size"), sizeItems()))
+        menu.addItem(submenu(language.text("문구", "Message"), messageItems()))
+        menu.addItem(submenu(language.text("디스플레이", "Displays"), displayItems()))
         menu.addItem(.separator())
 
-        menu.addItem(ActionMenuItem("환경설정...", handler: showSettings))
+        menu.addItem(ActionMenuItem(
+            language.text("환경설정...", "Settings..."),
+            handler: showSettings
+        ))
         menu.addItem(.separator())
-        menu.addItem(ActionMenuItem("끝내기") {
+        menu.addItem(ActionMenuItem(language.text("끝내기", "Quit")) {
             NSApp.terminate(nil)
         })
     }
@@ -78,30 +89,44 @@ final class StatusMenu: NSObject, NSMenuDelegate {
 
     private func messageItems() -> [NSMenuItem] {
         let settings = self.settings
+        let language = settings.language
         var items: [NSMenuItem] = MessagePosition.allCases.map { position in
             ActionMenuItem(
-                position.title,
+                position.title(in: language),
                 checked: settings.showsMessage && settings.messagePosition == position
             ) {
                 settings.messagePosition = position
                 settings.showsMessage = true
             }
         }
-        items.append(ActionMenuItem("사용 안 함", checked: !settings.showsMessage) {
+        items.append(ActionMenuItem(
+            language.text("사용 안 함", "Off"),
+            checked: !settings.showsMessage
+        ) {
             settings.showsMessage = false
         })
         items.append(.separator())
-        items.append(ActionMenuItem("문구 바꾸기...", handler: showSettings))
+        items.append(ActionMenuItem(
+            language.text("문구 바꾸기...", "Edit Message..."),
+            handler: showSettings
+        ))
         return items
     }
 
     private func displayItems() -> [NSMenuItem] {
         let settings = self.settings
+        let language = settings.language
         var items: [NSMenuItem] = [
-            ActionMenuItem("모든 디스플레이", checked: settings.displayMode == .all) {
+            ActionMenuItem(
+                language.text("모든 디스플레이", "All Displays"),
+                checked: settings.displayMode == .all
+            ) {
                 settings.displayMode = .all
             },
-            ActionMenuItem("메인 디스플레이만", checked: settings.displayMode == .main) {
+            ActionMenuItem(
+                language.text("메인 디스플레이만", "Main Display Only"),
+                checked: settings.displayMode == .main
+            ) {
                 settings.displayMode = .main
             }
         ]
