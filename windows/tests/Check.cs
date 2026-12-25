@@ -29,6 +29,17 @@ namespace HangulClock
         [DllImport("user32.dll")]
         static extern bool SetProcessDPIAware();
 
+        delegate bool WindowCallback(IntPtr window, IntPtr parameter);
+
+        [DllImport("user32.dll")]
+        static extern bool EnumWindows(WindowCallback callback, IntPtr parameter);
+
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+        static extern int GetClassName(IntPtr window, StringBuilder name, int length);
+
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+        static extern int GetWindowText(IntPtr window, StringBuilder text, int length);
+
         static int failures;
 
         static int Main(string[] arguments)
@@ -129,6 +140,21 @@ namespace HangulClock
             Rectangle bounds = Rectangle.FromLTRB(rect.Left, rect.Top, rect.Right, rect.Bottom);
             Rectangle screen = System.Windows.Forms.Screen.PrimaryScreen.Bounds;
             Console.WriteLine("screen {0}, clock {1}", screen, bounds);
+            Console.WriteLine("visible windows, front to back:");
+            EnumWindows((other, parameter) =>
+            {
+                Rect place;
+                var name = new StringBuilder(200);
+                var title = new StringBuilder(200);
+                if (!IsWindowVisible(other) || !GetWindowRect(other, out place)) return true;
+                GetClassName(other, name, name.Capacity);
+                GetWindowText(other, title, title.Capacity);
+                Console.WriteLine(
+                    "  window {0} \"{1}\" {2},{3} {4}x{5}", name, title, place.Left, place.Top,
+                    place.Right - place.Left, place.Bottom - place.Top
+                );
+                return true;
+            }, IntPtr.Zero);
             using (var picture = new Bitmap(screen.Width, screen.Height))
             using (Graphics graphics = Graphics.FromImage(picture))
             {
