@@ -37,7 +37,8 @@ cd Today-HangulClock-11
 - **시계 크기**: 50% / 75% / 100%
 - **문구**: 위치(위, 아래, 왼쪽, 오른쪽)와 표시 여부
 - **디스플레이**: 시계를 보여 줄 화면
-- **환경설정**: 위 항목과 문구 내용, 로그인할 때 자동 시작(macOS 13 이상)
+- **환경설정**: 자동 시작(macOS 13 이상), 시계를 아이콘 뒤에 둘지 앞에 둘지, 문구 내용
+- **한글시계 정보**: 버전, 최종 빌드 시각, 제작자
 
 권한은 필요 없습니다.
 
@@ -59,11 +60,13 @@ cd Today-HangulClock-11
 | `ClockSettings.swift` | 설정 값과 저장 |
 | `StatusMenu.swift` | 메뉴 막대 메뉴 |
 | `SettingsView.swift` | 환경설정 창 |
+| `AboutPanel.swift` | 정보 창 |
 | `LoginItem.swift` | 로그인할 때 자동 시작 |
 
 ## 라이선스와 제작자
 
 GPLv3 (GNU General Public License v3). 원본은 [Übersicht](https://github.com/felixhageloh/uebersicht)를 바탕으로 만들어졌습니다.
 
+- **chekevara** - 수정 작성자 (https://github.com/dayyhong-chekevara)
 - **MR.LEE / LEE SANG HUN** - 원 개발자 (https://github.com/dsa28s)
 - **kattergil** - DMG 이미지 디자인, 일부 시계 디자인

@@ -84,6 +84,7 @@ final class ClockSettings: ObservableObject {
         static let theme = "theme"
         static let size = "clockZoom"
         static let isHidden = "clockHidden"
+        static let isBehindIcons = "clockBehindIcons"
         static let messagePosition = "messageDirection"
         static let messageDisabled = "messageDisabled"
         static let customMessage = "customMessage"
@@ -103,6 +104,11 @@ final class ClockSettings: ObservableObject {
 
     @Published var isHidden: Bool {
         didSet { defaults.set(isHidden, forKey: Key.isHidden) }
+    }
+
+    /// Behind or in front of the icons on the desktop
+    @Published var isBehindIcons: Bool {
+        didSet { defaults.set(isBehindIcons, forKey: Key.isBehindIcons) }
     }
 
     @Published var messagePosition: MessagePosition {
@@ -135,6 +141,7 @@ final class ClockSettings: ObservableObject {
         theme = ClockTheme(rawValue: defaults.string(forKey: Key.theme) ?? "") ?? .white
         size = ClockSize(rawValue: defaults.string(forKey: Key.size) ?? "") ?? .large
         isHidden = defaults.bool(forKey: Key.isHidden)
+        isBehindIcons = defaults.object(forKey: Key.isBehindIcons) as? Bool ?? true
         messagePosition = MessagePosition(
             rawValue: defaults.string(forKey: Key.messagePosition) ?? ""
         ) ?? .top

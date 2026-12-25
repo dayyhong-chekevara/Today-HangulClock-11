@@ -27,6 +27,8 @@ jobs:
             -configuration Release \
             -destination "generic/platform=macOS" \
             -derivedDataPath build \
+            HC_BUILD_DATE="$(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')" \
+            HC_BUILD_COMMIT="$(git rev-parse --short HEAD)" \
             build
 
       - name: Package

@@ -45,6 +45,7 @@ final class ClockWindows {
             var frame = screen.frame
             frame.size.height = screen.visibleFrame.maxY - frame.minY
             window.setFrame(frame, display: false)
+            window.level = windowLevel()
             window.orderFrontRegardless()
         }
         redraw()
@@ -75,6 +76,14 @@ final class ClockWindows {
         }
     }
 
+    /// Always above the wallpaper and below the windows of other apps
+    private func windowLevel() -> NSWindow.Level {
+        let level = settings.isBehindIcons
+            ? CGWindowLevelForKey(.desktopWindow) + 2
+            : CGWindowLevelForKey(.desktopIconWindow) + 1
+        return NSWindow.Level(rawValue: Int(level))
+    }
+
     private func makeWindow() -> NSWindow {
         let window = NSWindow(
             contentRect: .zero,
@@ -89,9 +98,6 @@ final class ClockWindows {
         // clicks go through to the desktop
         window.ignoresMouseEvents = true
         window.collectionBehavior = [.canJoinAllSpaces, .stationary, .ignoresCycle]
-        // above the wallpaper, below the desktop icons
-        let desktopLevel = Int(CGWindowLevelForKey(.desktopWindow))
-        window.level = NSWindow.Level(rawValue: desktopLevel + 2)
         window.contentView = ClockView(settings: settings)
         return window
     }

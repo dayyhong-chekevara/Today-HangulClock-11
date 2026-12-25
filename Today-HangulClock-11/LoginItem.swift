@@ -20,14 +20,22 @@ enum LoginItem {
 
     static var isEnabled: Bool {
         if #available(macOS 13.0, *) {
-            let status = SMAppService.mainApp.status
-            return status == .enabled || status == .requiresApproval
+            return SMAppService.mainApp.status == .enabled
         }
         return false
     }
 
-    static func setEnabled(_ enabled: Bool) {
-        guard #available(macOS 13.0, *) else { return }
+    /// The user switched the app off in the system settings
+    static var needsApproval: Bool {
+        if #available(macOS 13.0, *) {
+            return SMAppService.mainApp.status == .requiresApproval
+        }
+        return false
+    }
+
+    /// Returns a description of the problem if it didn't work.
+    static func setEnabled(_ enabled: Bool) -> String? {
+        guard #available(macOS 13.0, *) else { return nil }
 
         do {
             if enabled {
@@ -35,8 +43,10 @@ enum LoginItem {
             } else {
                 try SMAppService.mainApp.unregister()
             }
+            return nil
         } catch {
             NSLog("couldn't change the login item: %@", error.localizedDescription)
+            return error.localizedDescription
         }
     }
 }

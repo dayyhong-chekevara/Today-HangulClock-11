@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		DA11C10C2026122500001002 /* AboutPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA11C10C2026122500001001 /* AboutPanel.swift */; };
 		DA11C10C202612250000000C /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA11C10C2026122500000001 /* AppDelegate.swift */; };
 		DA11C10C202612250000000D /* ClockFace.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA11C10C2026122500000002 /* ClockFace.swift */; };
 		DA11C10C202612250000000E /* ClockSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA11C10C2026122500000003 /* ClockSettings.swift */; };
@@ -21,6 +22,8 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		DA11C10C2026122500001001 /* AboutPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AboutPanel.swift"; sourceTree = "<group>"; };
+		DA11C10C2026122500001003 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Info.plist"; sourceTree = "<group>"; };
 		DA11C10C2026122500000001 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppDelegate.swift"; sourceTree = "<group>"; };
 		DA11C10C2026122500000002 /* ClockFace.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ClockFace.swift"; sourceTree = "<group>"; };
 		DA11C10C2026122500000003 /* ClockSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ClockSettings.swift"; sourceTree = "<group>"; };
@@ -57,6 +60,7 @@
 		DA11C10C2026122500000019 /* Today-HangulClock-11 */ = {
 			isa = PBXGroup;
 			children = (
+				DA11C10C2026122500001001 /* AboutPanel.swift */,
 				DA11C10C2026122500000001 /* AppDelegate.swift */,
 				DA11C10C2026122500000002 /* ClockFace.swift */,
 				DA11C10C2026122500000003 /* ClockSettings.swift */,
@@ -65,6 +69,7 @@
 				DA11C10C2026122500000006 /* LoginItem.swift */,
 				DA11C10C2026122500000007 /* SettingsView.swift */,
 				DA11C10C2026122500000008 /* StatusMenu.swift */,
+				DA11C10C2026122500001003 /* Info.plist */,
 				DA11C10C2026122500000009 /* Images.xcassets */,
 				DA11C10C202612250000000A /* status-icon.png */,
 				DA11C10C202612250000000B /* status-icon@2x.png */,
@@ -145,6 +150,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				DA11C10C2026122500001002 /* AboutPanel.swift in Sources */,
 				DA11C10C202612250000000C /* AppDelegate.swift in Sources */,
 				DA11C10C202612250000000D /* ClockFace.swift in Sources */,
 				DA11C10C202612250000000E /* ClockSettings.swift in Sources */,
@@ -203,6 +209,9 @@
 				CURRENT_PROJECT_VERSION = 400;
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
+				HC_BUILD_COMMIT = "";
+				HC_BUILD_DATE = "";
+				INFOPLIST_FILE = "Today-HangulClock-11/Info.plist";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_LSUIElement = YES;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2017 Lee Dora(leeshoon1344). Released under the GNU General Public License v3.";
@@ -225,6 +234,9 @@
 				CURRENT_PROJECT_VERSION = 400;
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
+				HC_BUILD_COMMIT = "";
+				HC_BUILD_DATE = "";
+				INFOPLIST_FILE = "Today-HangulClock-11/Info.plist";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_LSUIElement = YES;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2017 Lee Dora(leeshoon1344). Released under the GNU General Public License v3.";

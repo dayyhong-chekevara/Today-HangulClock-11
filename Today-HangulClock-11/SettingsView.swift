@@ -11,54 +11,74 @@ import SwiftUI
 struct SettingsView: View {
     @ObservedObject var settings: ClockSettings
     @State private var startsAtLogin = LoginItem.isEnabled
+    @State private var loginProblem: String?
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 20) {
-            GroupBox(label: Text("시계")) {
-                VStack(alignment: .leading, spacing: 12) {
-                    Picker("테마", selection: $settings.theme) {
-                        ForEach(ClockTheme.allCases) { theme in
-                            Text(theme.title).tag(theme)
-                        }
-                    }
-                    Picker("크기", selection: $settings.size) {
-                        ForEach(ClockSize.allCases) { size in
-                            Text(size.title).tag(size)
-                        }
-                    }
-                }
-                .pickerStyle(SegmentedPickerStyle())
-                .padding(8)
-            }
-
-            GroupBox(label: Text("문구")) {
-                VStack(alignment: .leading, spacing: 12) {
-                    Toggle("문구 보이기", isOn: $settings.showsMessage)
-                    Picker("위치", selection: $settings.messagePosition) {
-                        ForEach(MessagePosition.allCases) { position in
-                            Text(position.title).tag(position)
-                        }
-                    }
-                    .pickerStyle(SegmentedPickerStyle())
-                    TextField("비워 두면 기본 문구를 보여 줍니다", text: $settings.customMessage)
-                    Text("줄을 바꾸려면 \\n 을 입력하세요.")
-                        .font(.caption)
-                        .foregroundColor(.secondary)
-                }
-                .padding(8)
-            }
-
+        VStack(alignment: .leading, spacing: 18) {
             if LoginItem.isSupported {
-                Toggle("로그인할 때 자동으로 시작", isOn: Binding(
-                    get: { startsAtLogin },
-                    set: { enabled in
-                        LoginItem.setEnabled(enabled)
-                        startsAtLogin = LoginItem.isEnabled
-                    }
-                ))
+                option(description: loginDescription) {
+                    Toggle("Mac을 켜면 자동으로 시작", isOn: startsAtLoginBinding)
+                }
+                Divider()
+            }
+
+            option(description: """
+                켜면 시계가 바탕화면 아이콘 뒤에 놓입니다. 끄면 아이콘 앞에 보입니다. \
+                어느 쪽이든 클릭은 바탕화면으로 전달됩니다.
+                """) {
+                Toggle("시계를 바탕화면 아이콘 뒤에 두기", isOn: $settings.isBehindIcons)
+            }
+            Divider()
+
+            option(description: """
+                비워 두면 이름과 기본 문구를 보여 줍니다. 줄을 바꾸려면 \\n 을 입력하세요. \
+                위치는 메뉴의 '문구'에서 바꿉니다.
+                """) {
+                Text("문구")
+                TextField("오늘도 수고한 당신에게", text: $settings.customMessage)
             }
         }
         .padding(20)
-        .frame(width: 420)
+        .frame(width: 400)
+        .fixedSize(horizontal: false, vertical: true)
+        .onReceive(NotificationCenter.default.publisher(
+            for: NSApplication.didBecomeActiveNotification
+        )) { _ in
+            // it can be changed in the system settings, too
+            startsAtLogin = LoginItem.isEnabled
+        }
+    }
+
+    private var startsAtLoginBinding: Binding<Bool> {
+        return Binding(
+            get: { startsAtLogin },
+            set: { enabled in
+                loginProblem = LoginItem.setEnabled(enabled)
+                startsAtLogin = LoginItem.isEnabled
+            }
+        )
+    }
+
+    private var loginDescription: String {
+        if LoginItem.needsApproval {
+            return "시스템 설정 > 일반 > 로그인 항목에서 이 앱을 허용해 주세요."
+        }
+        if let problem = loginProblem {
+            return "설정하지 못했습니다: \(problem)"
+        }
+        return "로그인하면 시계가 자동으로 나타납니다. 앱을 옮기면 다시 켜야 합니다."
+    }
+
+    private func option<Content: View>(
+        description: String,
+        @ViewBuilder content: () -> Content
+    ) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            content()
+            Text(description)
+                .font(.caption)
+                .foregroundColor(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
     }
 }

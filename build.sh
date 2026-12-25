@@ -12,7 +12,10 @@ LOG="build/build.log"
 mkdir -p build
 echo "빌드 중..."
 if ! xcodebuild -project "$NAME.xcodeproj" -scheme "$NAME" \
-    -configuration Release -derivedDataPath build build > "$LOG" 2>&1; then
+    -configuration Release -derivedDataPath build \
+    HC_BUILD_DATE="$(date '+%Y-%m-%d %H:%M')" \
+    HC_BUILD_COMMIT="$(git rev-parse --short HEAD 2>/dev/null)" \
+    build > "$LOG" 2>&1; then
     echo "빌드 실패:"
     grep -E "error:" "$LOG" | sort -u || tail -20 "$LOG"
     exit 1
@@ -26,7 +29,7 @@ sleep 1
 
 if [ "$1" = "install" ]; then
     rm -rf "/Applications/$NAME.app"
-    cp -R "$APP" /Applications/
+    ditto "$APP" "/Applications/$NAME.app"
     APP="/Applications/$NAME.app"
 fi
 open "$APP"
