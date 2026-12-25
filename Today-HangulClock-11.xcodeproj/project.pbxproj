@@ -13,12 +13,13 @@
 		BA14BB291E4A2D1600A9EB37 /* HCKeyHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA14BB111E4A2D1600A9EB37 /* HCKeyHandler.swift */; };
 		BA14BB2A1E4A2D1600A9EB37 /* HCListener.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA14BB131E4A2D1600A9EB37 /* HCListener.swift */; };
 		BA14BB2B1E4A2D1600A9EB37 /* HCLocation.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA14BB151E4A2D1600A9EB37 /* HCLocation.swift */; };
-		BA14BB2F1E4A2D1600A9EB37 /* HCScreensController.m in Sources */ = {isa = PBXBuildFile; fileRef = BA14BB1D1E4A2D1600A9EB37 /* HCScreensController.m */; };
+		BA14BB2F1E4A2D1600A9EB37 /* HCScreensController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA14BB1D1E4A2D1600A9EB37 /* HCScreensController.swift */; };
 		BA14BB301E4A2D1600A9EB37 /* HCWebSocket.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA14BB1F1E4A2D1600A9EB37 /* HCWebSocket.swift */; };
-		BA14BB311E4A2D1600A9EB37 /* HCWebViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = BA14BB211E4A2D1600A9EB37 /* HCWebViewController.m */; };
-		BA14BB321E4A2D1600A9EB37 /* HCWidgetsController.m in Sources */ = {isa = PBXBuildFile; fileRef = BA14BB221E4A2D1600A9EB37 /* HCWidgetsController.m */; };
-		BA14BB331E4A2D1600A9EB37 /* HCWidgetsStore.m in Sources */ = {isa = PBXBuildFile; fileRef = BA14BB241E4A2D1600A9EB37 /* HCWidgetsStore.m */; };
-		BA14BB341E4A2D1600A9EB37 /* HCWindow.m in Sources */ = {isa = PBXBuildFile; fileRef = BA14BB261E4A2D1600A9EB37 /* HCWindow.m */; };
+		BA14BB311E4A2D1600A9EB37 /* HCWebViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA14BB211E4A2D1600A9EB37 /* HCWebViewController.swift */; };
+		BA14BB321E4A2D1600A9EB37 /* HCWidgetsController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA14BB221E4A2D1600A9EB37 /* HCWidgetsController.swift */; };
+		BA14BB331E4A2D1600A9EB37 /* HCWidgetsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA14BB241E4A2D1600A9EB37 /* HCWidgetsStore.swift */; };
+		BA14BB341E4A2D1600A9EB37 /* HCWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA14BB261E4A2D1600A9EB37 /* HCWindow.swift */; };
+		DA11C10C2026122500000003 /* HCMenuItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA11C10C2026122500000002 /* HCMenuItem.swift */; };
 		BA14BB411E4A2D9F00A9EB37 /* widget-status-hidden.png in Resources */ = {isa = PBXBuildFile; fileRef = BA14BB3D1E4A2D9F00A9EB37 /* widget-status-hidden.png */; };
 		BA14BB421E4A2D9F00A9EB37 /* widget-status-hidden@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = BA14BB3E1E4A2D9F00A9EB37 /* widget-status-hidden@2x.png */; };
 		BA14BB431E4A2D9F00A9EB37 /* widget-status-visible.png in Resources */ = {isa = PBXBuildFile; fileRef = BA14BB3F1E4A2D9F00A9EB37 /* widget-status-visible.png */; };
@@ -68,16 +69,13 @@
 		BA14BB131E4A2D1600A9EB37 /* HCListener.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = HCListener.swift; path = "Today-HangulClock-11/HCListener.swift"; sourceTree = SOURCE_ROOT; };
 		BA14BB151E4A2D1600A9EB37 /* HCLocation.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = HCLocation.swift; path = "Today-HangulClock-11/HCLocation.swift"; sourceTree = SOURCE_ROOT; };
 		BA14BB1B1E4A2D1600A9EB37 /* HCScreenChangeListener.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = HCScreenChangeListener.h; path = "Today-HangulClock-11/HCScreenChangeListener.h"; sourceTree = SOURCE_ROOT; };
-		BA14BB1C1E4A2D1600A9EB37 /* HCScreensController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = HCScreensController.h; path = "Today-HangulClock-11/HCScreensController.h"; sourceTree = SOURCE_ROOT; };
-		BA14BB1D1E4A2D1600A9EB37 /* HCScreensController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = HCScreensController.m; path = "Today-HangulClock-11/HCScreensController.m"; sourceTree = SOURCE_ROOT; };
+		BA14BB1D1E4A2D1600A9EB37 /* HCScreensController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = HCScreensController.swift; path = "Today-HangulClock-11/HCScreensController.swift"; sourceTree = SOURCE_ROOT; };
 		BA14BB1F1E4A2D1600A9EB37 /* HCWebSocket.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = HCWebSocket.swift; path = "Today-HangulClock-11/HCWebSocket.swift"; sourceTree = SOURCE_ROOT; };
-		BA14BB201E4A2D1600A9EB37 /* HCWebViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = HCWebViewController.h; path = "Today-HangulClock-11/HCWebViewController.h"; sourceTree = SOURCE_ROOT; };
-		BA14BB211E4A2D1600A9EB37 /* HCWebViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = HCWebViewController.m; path = "Today-HangulClock-11/HCWebViewController.m"; sourceTree = SOURCE_ROOT; };
-		BA14BB221E4A2D1600A9EB37 /* HCWidgetsController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = HCWidgetsController.m; path = "Today-HangulClock-11/HCWidgetsController.m"; sourceTree = SOURCE_ROOT; };
-		BA14BB231E4A2D1600A9EB37 /* HCWidgetsStore.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = HCWidgetsStore.h; path = "Today-HangulClock-11/HCWidgetsStore.h"; sourceTree = SOURCE_ROOT; };
-		BA14BB241E4A2D1600A9EB37 /* HCWidgetsStore.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = HCWidgetsStore.m; path = "Today-HangulClock-11/HCWidgetsStore.m"; sourceTree = SOURCE_ROOT; };
-		BA14BB251E4A2D1600A9EB37 /* HCWindow.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = HCWindow.h; path = "Today-HangulClock-11/HCWindow.h"; sourceTree = SOURCE_ROOT; };
-		BA14BB261E4A2D1600A9EB37 /* HCWindow.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = HCWindow.m; path = "Today-HangulClock-11/HCWindow.m"; sourceTree = SOURCE_ROOT; };
+		BA14BB211E4A2D1600A9EB37 /* HCWebViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = HCWebViewController.swift; path = "Today-HangulClock-11/HCWebViewController.swift"; sourceTree = SOURCE_ROOT; };
+		BA14BB221E4A2D1600A9EB37 /* HCWidgetsController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = HCWidgetsController.swift; path = "Today-HangulClock-11/HCWidgetsController.swift"; sourceTree = SOURCE_ROOT; };
+		BA14BB241E4A2D1600A9EB37 /* HCWidgetsStore.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = HCWidgetsStore.swift; path = "Today-HangulClock-11/HCWidgetsStore.swift"; sourceTree = SOURCE_ROOT; };
+		BA14BB261E4A2D1600A9EB37 /* HCWindow.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = HCWindow.swift; path = "Today-HangulClock-11/HCWindow.swift"; sourceTree = SOURCE_ROOT; };
+		DA11C10C2026122500000002 /* HCMenuItem.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = HCMenuItem.swift; path = "Today-HangulClock-11/HCMenuItem.swift"; sourceTree = SOURCE_ROOT; };
 		BA14BB3D1E4A2D9F00A9EB37 /* widget-status-hidden.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "widget-status-hidden.png"; path = "Today-HangulClock-11/widget-status-hidden.png"; sourceTree = SOURCE_ROOT; };
 		BA14BB3E1E4A2D9F00A9EB37 /* widget-status-hidden@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "widget-status-hidden@2x.png"; path = "Today-HangulClock-11/widget-status-hidden@2x.png"; sourceTree = SOURCE_ROOT; };
 		BA14BB3F1E4A2D9F00A9EB37 /* widget-status-visible.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "widget-status-visible.png"; path = "Today-HangulClock-11/widget-status-visible.png"; sourceTree = SOURCE_ROOT; };
@@ -194,17 +192,14 @@
 				BA14BB131E4A2D1600A9EB37 /* HCListener.swift */,
 				BA14BB151E4A2D1600A9EB37 /* HCLocation.swift */,
 				BA14BB1B1E4A2D1600A9EB37 /* HCScreenChangeListener.h */,
-				BA14BB1C1E4A2D1600A9EB37 /* HCScreensController.h */,
-				BA14BB1D1E4A2D1600A9EB37 /* HCScreensController.m */,
+				BA14BB1D1E4A2D1600A9EB37 /* HCScreensController.swift */,
 				BA14BB1F1E4A2D1600A9EB37 /* HCWebSocket.swift */,
-				BA14BB201E4A2D1600A9EB37 /* HCWebViewController.h */,
-				BA14BB211E4A2D1600A9EB37 /* HCWebViewController.m */,
-				BA14BB221E4A2D1600A9EB37 /* HCWidgetsController.m */,
+				BA14BB211E4A2D1600A9EB37 /* HCWebViewController.swift */,
+				BA14BB221E4A2D1600A9EB37 /* HCWidgetsController.swift */,
 				BA14BB531E4A356600A9EB37 /* MainMenu.xib */,
-				BA14BB231E4A2D1600A9EB37 /* HCWidgetsStore.h */,
-				BA14BB241E4A2D1600A9EB37 /* HCWidgetsStore.m */,
-				BA14BB251E4A2D1600A9EB37 /* HCWindow.h */,
-				BA14BB261E4A2D1600A9EB37 /* HCWindow.m */,
+				BA14BB241E4A2D1600A9EB37 /* HCWidgetsStore.swift */,
+				BA14BB261E4A2D1600A9EB37 /* HCWindow.swift */,
+				DA11C10C2026122500000002 /* HCMenuItem.swift */,
 				BAF0CB9B1E4A3E6D00CFF3A4 /* HCPreferencesController.h */,
 				BAF0CB9C1E4A3E6D00CFF3A4 /* HCPreferencesController.m */,
 				BAF0CB9D1E4A3E6D00CFF3A4 /* HCPreferencesController.xib */,
@@ -404,15 +399,16 @@
 			files = (
 				BA14BB271E4A2D1600A9EB37 /* AppDelegate.m in Sources */,
 				BA14BB301E4A2D1600A9EB37 /* HCWebSocket.swift in Sources */,
-				BA14BB341E4A2D1600A9EB37 /* HCWindow.m in Sources */,
-				BA14BB2F1E4A2D1600A9EB37 /* HCScreensController.m in Sources */,
+				BA14BB341E4A2D1600A9EB37 /* HCWindow.swift in Sources */,
+				DA11C10C2026122500000003 /* HCMenuItem.swift in Sources */,
+				BA14BB2F1E4A2D1600A9EB37 /* HCScreensController.swift in Sources */,
 				BAF0CB9E1E4A3E6D00CFF3A4 /* HCPreferencesController.m in Sources */,
 				BA14BB2A1E4A2D1600A9EB37 /* HCListener.swift in Sources */,
 				BA14BB2B1E4A2D1600A9EB37 /* HCLocation.swift in Sources */,
-				BA14BB331E4A2D1600A9EB37 /* HCWidgetsStore.m in Sources */,
+				BA14BB331E4A2D1600A9EB37 /* HCWidgetsStore.swift in Sources */,
 				BA14BB4C1E4A2DCB00A9EB37 /* main.m in Sources */,
-				BA14BB321E4A2D1600A9EB37 /* HCWidgetsController.m in Sources */,
-				BA14BB311E4A2D1600A9EB37 /* HCWebViewController.m in Sources */,
+				BA14BB321E4A2D1600A9EB37 /* HCWidgetsController.swift in Sources */,
+				BA14BB311E4A2D1600A9EB37 /* HCWebViewController.swift in Sources */,
 				BA14BB291E4A2D1600A9EB37 /* HCKeyHandler.swift in Sources */,
 				BA14BB281E4A2D1600A9EB37 /* HCDispatcher.swift in Sources */,
 			);

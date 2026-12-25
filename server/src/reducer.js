@@ -19,7 +19,14 @@ const handlers = {
     const settings = state.settings || {};
     const newSettings = settings[widget.id]
       ? state.settings
-      : Object.assign({}, settings, { [widget.id]: defaultSettings });
+      : Object.assign({}, settings, {
+        [widget.id]: Object.assign({}, defaultSettings, {
+          // clocks are drawn on top of each other: only show the first one
+          hidden: Object.keys(state.widgets).some(
+            (id) => id !== widget.id && settings[id] && !settings[id].hidden
+          ),
+        }),
+      });
 
     return Object.assign({},
       state,

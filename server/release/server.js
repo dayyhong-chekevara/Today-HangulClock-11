@@ -352,11 +352,15 @@ module.exports = function(port, widgetPath, settingsPath, callback) {
   bundler = WidgetBundler(widgetPath);
   dirWatcher = watchDir(widgetPath, function(fileEvent) {
     return bundler.push(resolveWidget(fileEvent), function(widgetEvent) {
-      var action;
+      var action, id;
       action = actions.get(widgetEvent);
       if (action) {
         store.dispatch(action);
-        return dispatchToRemote(action);
+        dispatchToRemote(action);
+        if (action.type === 'WIDGET_ADDED') {
+          id = action.payload.id;
+          return dispatchToRemote(actions.applyWidgetSettings(id, store.getState().settings[id]));
+        }
       }
     });
   });
@@ -663,7 +667,14 @@ const handlers = {
     const settings = state.settings || {};
     const newSettings = settings[widget.id]
       ? state.settings
-      : Object.assign({}, settings, { [widget.id]: defaultSettings });
+      : Object.assign({}, settings, {
+        [widget.id]: Object.assign({}, defaultSettings, {
+          // clocks are drawn on top of each other: only show the first one
+          hidden: Object.keys(state.widgets).some(
+            (id) => id !== widget.id && settings[id] && !settings[id].hidden
+          ),
+        }),
+      });
 
     return Object.assign({},
       state,

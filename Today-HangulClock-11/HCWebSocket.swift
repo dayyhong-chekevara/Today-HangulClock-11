@@ -16,6 +16,9 @@ final class HCWebSocket: NSObject {
 
     private static let reopenDelay: TimeInterval = 0.5
 
+    /// Called with the server's url on every (re)connect
+    var onOpen: ((URL) -> Void)?
+
     private var listeners: [(String) -> Void] = []
     private var queuedMessages: [String] = []
     private var socket: SRWebSocket?
@@ -101,7 +104,11 @@ extension HCWebSocket: SRWebSocketDelegate {
     func webSocketDidOpen(_ webSocket: SRWebSocket) {
         let messages = queuedMessages
         queuedMessages.removeAll()
-        messages.forEach(sendNow)
+        messages.forEach { sendNow($0) }
+
+        if let url = url {
+            onOpen?(url)
+        }
     }
 
     func webSocket(_ webSocket: SRWebSocket, didReceiveMessage message: Any) {

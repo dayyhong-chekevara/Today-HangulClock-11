@@ -44,6 +44,12 @@ module.exports = (port, widgetPath, settingsPath, callback) ->
       if (action)
         store.dispatch(action)
         dispatchToRemote(action)
+        # clients can miss the replay below when they connect later
+        if action.type == 'WIDGET_ADDED'
+          id = action.payload.id
+          dispatchToRemote(
+            actions.applyWidgetSettings(id, store.getState().settings[id])
+          )
     )
   )
 

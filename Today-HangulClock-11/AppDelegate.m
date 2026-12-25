@@ -7,11 +7,7 @@
  */
 
 #import "AppDelegate.h"
-#import "HCWindow.h"
 #import "HCPreferencesController.h"
-#import "HCScreensController.h"
-#import "HCWidgetsController.h"
-#import "HCWidgetsStore.h"
 #import "TodayHangulClock-Swift.h"
 #import <AppKit/AppKit.h>
 
@@ -120,9 +116,12 @@ int const PORT = 2320;
         widgets: widgetsStore
         screens: screensController
     ];
-    [widgetsStore onChange: ^(NSDictionary* widgets) {
+    [widgetsStore onChange: ^{
         [widgetsController render];
     }];
+    widgetsController.onSettingsChange = ^{
+        [self loadClocks];
+    };
     
     // make sure notifications always show, even though we're the active app
     [UNUserNotificationCenter currentNotificationCenter].delegate = self;
@@ -333,6 +332,21 @@ int const PORT = 2320;
     }
 }
 
+- (NSURL*)clockUrl:(NSNumber*)screenId
+{
+    return [[self serverUrl:@"http"]
+        URLByAppendingPathComponent: [screenId stringValue]
+    ];
+}
+
+// message and size options are part of the url
+- (void)loadClocks
+{
+    for (NSNumber* screenId in windows) {
+        [(HCWindow*)windows[screenId] loadUrl:[self clockUrl:screenId]];
+    }
+}
+
 - (void)renderOnScreens:(NSDictionary*)screens
 {
     NSMutableArray* obsoleteScreens = [[windows allKeys] mutableCopy];
@@ -340,17 +354,10 @@ int const PORT = 2320;
     
     for(NSNumber* screenId in screens) {
         if (![windows objectForKey:screenId]) {
-            window = [[HCWindow alloc] init];
+            window = [[HCWindow alloc] initWithFrame:NSZeroRect];
             [windows setObject:window forKey:screenId];
             
-            [window loadUrl:[
-                [self serverUrl:@"http"]
-                    URLByAppendingPathComponent:[NSString
-                        stringWithFormat:@"%@",
-                        screenId
-                    ]
-                ]
-            ];
+            [window loadUrl:[self clockUrl:screenId]];
         } else {
             window = windows[screenId];
             if (needsRefresh) {
