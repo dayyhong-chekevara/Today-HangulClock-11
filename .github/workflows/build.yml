@@ -136,7 +136,11 @@ jobs:
           if ($LASTEXITCODE) { exit 1 }
 
       - name: Check drawing
-        run: windows/build/check.exe drawing screenshots
+        run: |
+          windows/build/check.exe drawing screenshots
+          if ($LASTEXITCODE) { exit 1 }
+          windows/build/check.exe dialogs screenshots
+          if ($LASTEXITCODE) { exit 1 }
 
       # the clock must appear on the desktop and keep running
       - name: Smoke test

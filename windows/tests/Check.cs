@@ -4,12 +4,14 @@ using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
+using System.Windows.Forms;
 
 namespace HangulClock
 {
     /// <summary>
     /// Checks the clock. "check drawing FOLDER" draws it with many settings and
     /// "check times" lists the lit cells of every minute, both without the app.
+    /// "check dialogs FOLDER" takes pictures of the windows in both languages.
     /// "check order" makes sure that the running clock is right in front of the desktop,
     /// "check running FOLDER" looks at the clock of the running app on the screen.
     /// </summary>
@@ -40,12 +42,14 @@ namespace HangulClock
 
         static int failures;
 
+        [STAThread]
         static int Main(string[] arguments)
         {
             switch (arguments[0])
             {
                 case "times": Times(); break;
                 case "drawing": Drawing(arguments[1]); break;
+                case "dialogs": Dialogs(arguments[1]); break;
                 case "running": Running(arguments[1]); break;
                 case "order": Order(); break;
             }
@@ -102,6 +106,30 @@ namespace HangulClock
                     {
                         Console.WriteLine("{0}: {1}, drawn {2}", name, picture.Size, ink);
                     }
+                }
+            }
+        }
+
+        static void Dialogs(string folder)
+        {
+            Directory.CreateDirectory(folder);
+            Application.EnableVisualStyles();
+            foreach (AppLanguage language in Enum.GetValues(typeof(AppLanguage)))
+            {
+                var settings = new ClockSettings(false) { Language = language };
+                foreach (Form form in new Form[] { new SettingsForm(settings), new AboutForm(settings) })
+                {
+                    form.Show();
+                    Application.DoEvents();
+                    using (var picture = new Bitmap(form.Width, form.Height))
+                    {
+                        form.DrawToBitmap(picture, new Rectangle(Point.Empty, form.Size));
+                        string name = form.GetType().Name + "-" + language;
+                        picture.Save(Path.Combine(folder, name + ".png"));
+                        Console.WriteLine("{0}: \"{1}\" {2}", name, form.Text, form.Size);
+                        if (form.Width < 200 || form.Height < 150) Fail(name + " is too small");
+                    }
+                    form.Close();
                 }
             }
         }
@@ -163,7 +191,7 @@ namespace HangulClock
             if (!IsWindowVisible(window)) Fail("the clock is hidden");
 
             Rectangle bounds = Rectangle.FromLTRB(rect.Left, rect.Top, rect.Right, rect.Bottom);
-            Rectangle screen = System.Windows.Forms.Screen.PrimaryScreen.Bounds;
+            Rectangle screen = Screen.PrimaryScreen.Bounds;
             Console.WriteLine("screen {0}, clock {1}", screen, bounds);
             using (var picture = new Bitmap(screen.Width, screen.Height))
             using (Graphics graphics = Graphics.FromImage(picture))

@@ -187,7 +187,7 @@ namespace HangulClock
         {
             var picture = new PictureBox
             {
-                Image = Program.Icon(new Size(256, 256)).ToBitmap(),
+                Image = Program.Icon(new Size(128, 128)).ToBitmap(),
                 SizeMode = PictureBoxSizeMode.Zoom,
                 Size = new Size(80, 80),
                 Anchor = AnchorStyles.None
