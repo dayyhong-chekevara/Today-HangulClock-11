@@ -12,10 +12,10 @@ namespace HangulClock
     /// Checks the clock. "check drawing FOLDER" draws it with many settings and
     /// "check times" lists the lit cells of every minute, both without the app.
     /// "check dialogs FOLDER" takes pictures of the windows in both languages.
-    /// "check order" makes sure that the running clock is right in front of the desktop,
+    /// "check order" makes sure that the running clock is right in front of the desktop.
     /// "check clicks" clicks on the desktop beside a window, the clock must stay behind it.
+    /// "check showdesktop FOLDER" presses Win+D twice, the clock must stay on the desktop.
     /// "check animate" changes the desktop like an animated change of the wallpaper does.
-    /// "check running FOLDER" looks at the clock of the running app on the screen.
     /// </summary>
     static class Check
     {
@@ -57,6 +57,9 @@ namespace HangulClock
         [DllImport("user32.dll")]
         static extern void mouse_event(int flags, int x, int y, int data, IntPtr extra);
 
+        [DllImport("user32.dll")]
+        static extern void keybd_event(byte key, byte scan, int flags, IntPtr extra);
+
         static int failures;
 
         [STAThread]
@@ -67,7 +70,7 @@ namespace HangulClock
                 case "times": Times(); break;
                 case "drawing": Drawing(arguments[1]); break;
                 case "dialogs": Dialogs(arguments[1]); break;
-                case "running": Running(arguments[1]); break;
+                case "showdesktop": ShowDesktop(arguments[1]); break;
                 case "order": Order(); break;
                 case "clicks": Clicks(); break;
                 case "animate": Animate(); break;
@@ -254,26 +257,16 @@ namespace HangulClock
 
         static void Clicks()
         {
-            SetProcessDPIAware();
             IntPtr clock = FindWindow(null, "Today Hangul Clock");
-            IntPtr desktop = Native.FindDesktop();
-            Rectangle screen = Screen.PrimaryScreen.WorkingArea;
-            using (var other = new Form
+            using (Form other = OtherApp())
             {
-                Text = "Other app", StartPosition = FormStartPosition.Manual,
-                Bounds = new Rectangle(
-                    screen.Left + 100, screen.Top + 100, screen.Width / 2, screen.Height / 2)
-            })
-            {
-                other.Show();
-                Application.DoEvents();
                 for (int round = 1; round <= 5; round++)
                 {
-                    Click(new Point(other.Left + other.Width / 2, other.Top + other.Height / 2));
-                    Wait(700, null);
+                    Use(other);
                     bool started = GetForegroundWindow() == other.Handle;
                     bool wasBehind = IsInFront(other.Handle, clock);
 
+                    IntPtr desktop = Native.FindDesktop();
                     Point? place = FreePlace(desktop);
                     if (place == null) { Fail("no free place on the desktop"); return; }
                     Click(place.Value);
@@ -291,6 +284,65 @@ namespace HangulClock
                     if (IsInFront(desktop, clock)) Fail("the clock went behind the desktop");
                 }
             }
+        }
+
+        /// <summary>A normal window over the clock</summary>
+        static Form OtherApp()
+        {
+            SetProcessDPIAware();
+            Rectangle screen = Screen.PrimaryScreen.WorkingArea;
+            var form = new Form
+            {
+                Text = "Other app", StartPosition = FormStartPosition.Manual,
+                Bounds = new Rectangle(
+                    screen.Left + 100, screen.Top + 100, screen.Width / 2, screen.Height / 2)
+            };
+            form.Show();
+            return form;
+        }
+
+        /// <summary>Puts a window in front of the others and clicks on it</summary>
+        static void Use(Form form)
+        {
+            form.TopMost = true;
+            form.TopMost = false;
+            Click(new Point(form.Left + form.Width / 2, form.Top + form.Height / 2));
+            Wait(1200, null);
+        }
+
+        static void ShowDesktop(string folder)
+        {
+            IntPtr clock = FindWindow(null, "Today Hangul Clock");
+            using (Form other = OtherApp())
+            {
+                Use(other);
+                PressWinD();
+                Wait(2000, null);
+                Console.WriteLine("Win+D: active " + NameOf(GetForegroundWindow()));
+                if (other.WindowState != FormWindowState.Minimized
+                    && IsInFront(other.Handle, Native.FindDesktop()))
+                {
+                    Fail("Win+D didn't show the desktop");
+                }
+                Order();
+                Running(folder);
+
+                PressWinD();
+                Wait(2000, null);
+                Console.WriteLine("Win+D again: active " + NameOf(GetForegroundWindow()));
+                Order();
+                if (!IsInFront(other.Handle, clock)) Fail("the clock is over other windows");
+            }
+        }
+
+        static void PressWinD()
+        {
+            const byte windows = 0x5B, d = 0x44;
+            const int up = 2;
+            keybd_event(windows, 0, 0, IntPtr.Zero);
+            keybd_event(d, 0, 0, IntPtr.Zero);
+            keybd_event(d, 0, up, IntPtr.Zero);
+            keybd_event(windows, 0, up, IntPtr.Zero);
         }
 
         static void Wait(int milliseconds, Action look)

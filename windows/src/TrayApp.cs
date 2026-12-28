@@ -40,6 +40,10 @@ namespace HangulClock
         readonly ContextMenuStrip menu = new ContextMenuStrip();
         readonly Timer minuteTimer = new Timer();
         readonly DesktopListener desktopListener;
+        readonly Timer orderTimer = new Timer { Interval = 100 };
+        readonly Native.WindowEvent activeWindowChanged;
+        readonly IntPtr activeWindowHook;
+        int orderChecks;
         SettingsForm settingsForm;
         AboutForm aboutForm;
 
@@ -64,6 +68,19 @@ namespace HangulClock
             icon.Visible = true;
 
             minuteTimer.Tick += (sender, e) => Refresh();
+            orderTimer.Tick += (sender, e) =>
+            {
+                clocks.KeepOnDesktop();
+                if (--orderChecks <= 0) orderTimer.Stop();
+            };
+            activeWindowChanged = (hook, kind, window, item, child, thread, time) =>
+            {
+                clocks.KeepOnDesktop();
+                // the desktop may still be on its way
+                orderChecks = 8;
+                orderTimer.Start();
+            };
+            activeWindowHook = Native.WhenActiveWindowChanges(activeWindowChanged);
             SystemEvents.DisplaySettingsChanged += SystemChanged;
             SystemEvents.TimeChanged += SystemChanged;
             SystemEvents.PowerModeChanged += SystemChanged;
@@ -99,6 +116,8 @@ namespace HangulClock
             SystemEvents.TimeChanged -= SystemChanged;
             SystemEvents.PowerModeChanged -= SystemChanged;
             SystemEvents.UserPreferenceChanged -= PreferenceChanged;
+            Native.UnhookWinEvent(activeWindowHook);
+            orderTimer.Dispose();
             minuteTimer.Dispose();
             // otherwise it stays until the mouse moves over it
             icon.Visible = false;

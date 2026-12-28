@@ -18,18 +18,9 @@ namespace HangulClock
     /// </summary>
     sealed class ClockWindow : NativeWindow, IDisposable
     {
-        readonly IntPtr desktop;
-
-        public ClockWindow(IntPtr desktop)
+        public ClockWindow()
         {
-            this.desktop = desktop;
-            CreateHandle(Native.DesktopWindow("Today Hangul Clock", desktop));
-        }
-
-        /// <summary>False after the desktop was closed or replaced</summary>
-        public bool BelongsTo(IntPtr currentDesktop)
-        {
-            return Handle != IntPtr.Zero && desktop == currentDesktop;
+            CreateHandle(Native.ClockWindow("Today Hangul Clock"));
         }
 
         public void Draw(ClockSettings settings, Screen screen)
@@ -44,7 +35,6 @@ namespace HangulClock
                     center.X - picture.Width / 2, center.Y - picture.Height / 2
                 ));
             }
-            Native.ShowInFrontOf(desktop, Handle);
         }
 
         public void Dispose()
@@ -80,23 +70,24 @@ namespace HangulClock
         public void Update()
         {
             Screen[] screens = ScreensWithClock();
-            IntPtr desktop = Native.FindDesktop();
-
-            // the desktop takes its windows along when it closes
-            if (windows.Any(window => !window.BelongsTo(desktop))) RemoveFrom(0);
-            RemoveFrom(screens.Length);
-            while (windows.Count < screens.Length) windows.Add(new ClockWindow(desktop));
-
-            for (int i = 0; i < screens.Length; i++) windows[i].Draw(settings, screens[i]);
-        }
-
-        void RemoveFrom(int index)
-        {
-            while (windows.Count > index)
+            while (windows.Count > screens.Length)
             {
                 windows[windows.Count - 1].Dispose();
                 windows.RemoveAt(windows.Count - 1);
             }
+            while (windows.Count < screens.Length) windows.Add(new ClockWindow());
+
+            for (int i = 0; i < screens.Length; i++) windows[i].Draw(settings, screens[i]);
+            KeepOnDesktop();
+        }
+
+        /// <summary>
+        /// Windows moves the desktop, or replaces its window, when the user shows the
+        /// desktop (Win+D) or the wallpaper changes. The clock has to follow.
+        /// </summary>
+        public void KeepOnDesktop()
+        {
+            Native.KeepOnDesktop(windows.Select(window => window.Handle).ToArray());
         }
 
         Screen[] ScreensWithClock()

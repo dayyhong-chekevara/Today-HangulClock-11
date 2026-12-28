@@ -5,6 +5,7 @@
  */
 
 using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Imaging;
 using System.Runtime.InteropServices;
@@ -23,7 +24,6 @@ namespace HangulClock
         const int GW_HWNDPREV = 3;
         const int SWP_NOSIZE = 0x1;
         const int SWP_NOMOVE = 0x2;
-        const int SWP_NOZORDER = 0x4;
         const int SWP_NOACTIVATE = 0x10;
         const int SWP_SHOWWINDOW = 0x40;
         const int ULW_ALPHA = 2;
@@ -68,11 +68,25 @@ namespace HangulClock
             IntPtr parent, IntPtr previous, string className, string title);
 
         [DllImport("user32.dll")]
+        static extern bool IsWindowVisible(IntPtr window);
+
+        [DllImport("user32.dll")]
         static extern IntPtr GetWindow(IntPtr window, int relation);
 
         [DllImport("user32.dll")]
         static extern bool SetWindowPos(
             IntPtr window, IntPtr insertAfter, int x, int y, int width, int height, int flags);
+
+        public delegate void WindowEvent(
+            IntPtr hook, int kind, IntPtr window, int item, int child, int thread, int time);
+
+        [DllImport("user32.dll")]
+        static extern IntPtr SetWinEventHook(
+            int firstKind, int lastKind, IntPtr module, WindowEvent callback,
+            int process, int thread, int flags);
+
+        [DllImport("user32.dll")]
+        public static extern bool UnhookWinEvent(IntPtr hook);
 
         [DllImport("user32.dll")]
         static extern IntPtr MonitorFromPoint(Point point, int flags);
@@ -108,27 +122,53 @@ namespace HangulClock
         }
 
         /// <summary>
-        /// For a transparent window that clicks go through. The desktop owns it, so it
-        /// comes along when the user shows the desktop with Win+D.
+        /// For a transparent window that clicks go through. It must not belong to the
+        /// desktop window: a click on the desktop would raise both over other windows.
         /// </summary>
-        public static CreateParams DesktopWindow(string title, IntPtr desktop)
+        public static CreateParams ClockWindow(string title)
         {
             return new CreateParams
             {
                 Caption = title,
-                Parent = desktop,
                 Style = WS_POPUP,
                 ExStyle = WS_EX_LAYERED | WS_EX_TRANSPARENT | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE
             };
         }
 
-        /// <summary>Shows a window right in front of the desktop, behind everything else.</summary>
-        public static void ShowInFrontOf(IntPtr desktop, IntPtr window)
+        /// <summary>
+        /// Shows windows right in front of the desktop, behind everything else. Does
+        /// nothing if they are already there.
+        /// </summary>
+        public static void KeepOnDesktop(ICollection<IntPtr> windows)
         {
-            int flags = SWP_NOSIZE | SWP_NOMOVE | SWP_NOACTIVATE | SWP_SHOWWINDOW;
+            IntPtr desktop = FindDesktop();
             IntPtr inFront = GetWindow(desktop, GW_HWNDPREV);
-            if (inFront == window) flags |= SWP_NOZORDER;
-            SetWindowPos(window, inFront, 0, 0, 0, 0, flags);
+            int inPlace = 0;
+            while (windows.Contains(inFront) && IsWindowVisible(inFront))
+            {
+                inPlace++;
+                inFront = GetWindow(inFront, GW_HWNDPREV);
+            }
+            if (inPlace == windows.Count) return;
+
+            const int flags = SWP_NOSIZE | SWP_NOMOVE | SWP_NOACTIVATE | SWP_SHOWWINDOW;
+            foreach (IntPtr window in windows)
+            {
+                inFront = GetWindow(desktop, GW_HWNDPREV);
+                // already there, but maybe not visible yet
+                if (inFront == window) inFront = GetWindow(window, GW_HWNDPREV);
+                SetWindowPos(window, inFront, 0, 0, 0, 0, flags);
+            }
+        }
+
+        /// <summary>
+        /// Calls back on this thread whenever another window becomes active. Keep the
+        /// callback as long as the hook.
+        /// </summary>
+        public static IntPtr WhenActiveWindowChanges(WindowEvent callback)
+        {
+            const int foreground = 3;
+            return SetWinEventHook(foreground, foreground, IntPtr.Zero, callback, 0, 0, 0);
         }
 
         /// <summary>Shows a picture with transparency as the content of a layered window.</summary>
