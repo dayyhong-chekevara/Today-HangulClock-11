@@ -14,6 +14,7 @@ namespace HangulClock
     /// "check dialogs FOLDER" takes pictures of the windows in both languages.
     /// "check order" makes sure that the running clock is right in front of the desktop,
     /// "check clicks" clicks on the desktop beside a window, the clock must stay behind it.
+    /// "check animate" changes the desktop like an animated change of the wallpaper does.
     /// "check running FOLDER" looks at the clock of the running app on the screen.
     /// </summary>
     static class Check
@@ -69,6 +70,7 @@ namespace HangulClock
                 case "running": Running(arguments[1]); break;
                 case "order": Order(); break;
                 case "clicks": Clicks(); break;
+                case "animate": Animate(); break;
             }
             return failures == 0 ? 0 : 1;
         }
@@ -192,6 +194,20 @@ namespace HangulClock
             }, IntPtr.Zero);
             if (clock == IntPtr.Zero) Fail("no clock window");
             else if (inFrontOfDesktop != clock) Fail("the clock isn't right in front of the desktop");
+        }
+
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+        static extern IntPtr SendMessage(IntPtr window, int message, IntPtr wide, IntPtr parameter);
+
+        /// <summary>
+        /// Before Windows 11 24H2, this moves the icons to another window than the shell's.
+        /// </summary>
+        static void Animate()
+        {
+            Console.WriteLine("desktop window before: " + NameOf(Native.FindDesktop()));
+            SendMessage(FindWindow("Progman", null), 0x52C, new IntPtr(0xD), new IntPtr(1));
+            Wait(1500, null);
+            Console.WriteLine("desktop window after: " + NameOf(Native.FindDesktop()));
         }
 
         static string NameOf(IntPtr window)

@@ -120,7 +120,12 @@ jobs:
   windows:
     needs: check
     if: "!failure() && !cancelled()"
-    runs-on: windows-latest
+    # the desktop is built differently in Windows 11 24H2 (2025) and before (2022)
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, windows-2025]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     defaults:
       run:
@@ -142,33 +147,46 @@ jobs:
           windows/build/check.exe dialogs screenshots
           if ($LASTEXITCODE) { exit 1 }
 
-      # the clock must appear on the desktop and keep running
+      # the clock must appear on the desktop, stay there, and keep running
       - name: Smoke test
         run: |
-          $app = Start-Process "windows/build/$env:NAME.exe" -PassThru
-          Start-Sleep 8
-          if ($app.HasExited) { Write-Host "::error::app quit"; exit 1 }
-          $app.Refresh()
-          Write-Host "memory $([int]($app.WorkingSet64 / 1MB)) MB"
-          windows/build/check.exe order
-          if ($LASTEXITCODE) { exit 1 }
-          windows/build/check.exe clicks
-          if ($LASTEXITCODE) { exit 1 }
-          # like Win+D: the clock must stay on the desktop
-          (New-Object -ComObject Shell.Application).ToggleDesktop()
-          Start-Sleep 3
-          windows/build/check.exe running screenshots
-          $result = $LASTEXITCODE
-          Stop-Process $app
-          exit $result
+          $failed = 0
+          foreach ($desktop in "plain", "animated") {
+            Write-Host "desktop: $desktop"
+            if ($desktop -eq "animated") { windows/build/check.exe animate }
+            $app = Start-Process "windows/build/$env:NAME.exe" -PassThru
+            Start-Sleep 8
+            if ($app.HasExited) { Write-Host "::error::app quit"; exit 1 }
+            $app.Refresh()
+            Write-Host "memory $([int]($app.WorkingSet64 / 1MB)) MB"
+            windows/build/check.exe order
+            $failed += $LASTEXITCODE
+            # like Win+D: the clock must stay on the desktop
+            $shell = New-Object -ComObject Shell.Application
+            $shell.ToggleDesktop()
+            Start-Sleep 3
+            windows/build/check.exe running screenshots/$desktop
+            $failed += $LASTEXITCODE
+            windows/build/check.exe order
+            $shell.ToggleDesktop()
+            Start-Sleep 3
+            windows/build/check.exe order
+            $failed += $LASTEXITCODE
+            windows/build/check.exe clicks
+            $failed += $LASTEXITCODE
+            Stop-Process $app
+            Start-Sleep 1
+          }
+          exit [Math]::Min($failed, 1)
 
       - uses: actions/upload-artifact@v6
         if: always()
         with:
-          name: screenshots-windows
+          name: screenshots-${{ matrix.os }}
           path: screenshots
 
       - uses: actions/upload-artifact@v6
+        if: matrix.os == 'windows-2025'
         with:
           name: ${{ env.NAME }}-windows
           path: windows/build/${{ env.NAME }}.exe
