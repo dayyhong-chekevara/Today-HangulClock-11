@@ -152,6 +152,8 @@ jobs:
           Write-Host "memory $([int]($app.WorkingSet64 / 1MB)) MB"
           windows/build/check.exe order
           if ($LASTEXITCODE) { exit 1 }
+          windows/build/check.exe clicks
+          if ($LASTEXITCODE) { exit 1 }
           # like Win+D: the clock must stay on the desktop
           (New-Object -ComObject Shell.Application).ToggleDesktop()
           Start-Sleep 3

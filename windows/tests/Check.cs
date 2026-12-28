@@ -13,6 +13,7 @@ namespace HangulClock
     /// "check times" lists the lit cells of every minute, both without the app.
     /// "check dialogs FOLDER" takes pictures of the windows in both languages.
     /// "check order" makes sure that the running clock is right in front of the desktop,
+    /// "check clicks" clicks on the desktop beside a window, the clock must stay behind it.
     /// "check running FOLDER" looks at the clock of the running app on the screen.
     /// </summary>
     static class Check
@@ -40,6 +41,21 @@ namespace HangulClock
         [DllImport("user32.dll", CharSet = CharSet.Unicode)]
         static extern int GetClassName(IntPtr window, StringBuilder name, int length);
 
+        [DllImport("user32.dll")]
+        static extern IntPtr WindowFromPoint(Point point);
+
+        [DllImport("user32.dll")]
+        static extern IntPtr GetAncestor(IntPtr window, int kind);
+
+        [DllImport("user32.dll")]
+        static extern IntPtr GetForegroundWindow();
+
+        [DllImport("user32.dll")]
+        static extern bool SetCursorPos(int x, int y);
+
+        [DllImport("user32.dll")]
+        static extern void mouse_event(int flags, int x, int y, int data, IntPtr extra);
+
         static int failures;
 
         [STAThread]
@@ -52,6 +68,7 @@ namespace HangulClock
                 case "dialogs": Dialogs(arguments[1]); break;
                 case "running": Running(arguments[1]); break;
                 case "order": Order(); break;
+                case "clicks": Clicks(); break;
             }
             return failures == 0 ? 0 : 1;
         }
@@ -175,6 +192,100 @@ namespace HangulClock
             }, IntPtr.Zero);
             if (clock == IntPtr.Zero) Fail("no clock window");
             else if (inFrontOfDesktop != clock) Fail("the clock isn't right in front of the desktop");
+        }
+
+        static string NameOf(IntPtr window)
+        {
+            var name = new StringBuilder(200);
+            GetClassName(window, name, name.Capacity);
+            return name.ToString();
+        }
+
+        /// <summary>True if the first window is in front of the second one</summary>
+        static bool IsInFront(IntPtr first, IntPtr second)
+        {
+            IntPtr front = IntPtr.Zero;
+            EnumWindows((window, parameter) =>
+            {
+                if (window != first && window != second) return true;
+                front = window;
+                return false;
+            }, IntPtr.Zero);
+            return front == first;
+        }
+
+        static void Click(Point place)
+        {
+            SetCursorPos(place.X, place.Y);
+            mouse_event(0x2, 0, 0, 0, IntPtr.Zero);
+            mouse_event(0x4, 0, 0, 0, IntPtr.Zero);
+        }
+
+        /// <summary>A place where a click hits the desktop</summary>
+        static Point? FreePlace(IntPtr desktop)
+        {
+            Rectangle screen = Screen.PrimaryScreen.WorkingArea;
+            for (int x = screen.Right - 8; x > screen.Left; x -= 12)
+            {
+                for (int y = screen.Bottom - 8; y > screen.Top; y -= 12)
+                {
+                    var place = new Point(x, y);
+                    if (GetAncestor(WindowFromPoint(place), 2) == desktop) return place;
+                }
+            }
+            return null;
+        }
+
+        static void Clicks()
+        {
+            SetProcessDPIAware();
+            IntPtr clock = FindWindow(null, "Today Hangul Clock");
+            IntPtr desktop = Native.FindDesktop();
+            Rectangle screen = Screen.PrimaryScreen.WorkingArea;
+            using (var other = new Form
+            {
+                Text = "Other app", StartPosition = FormStartPosition.Manual,
+                Bounds = new Rectangle(
+                    screen.Left + 100, screen.Top + 100, screen.Width / 2, screen.Height / 2)
+            })
+            {
+                other.Show();
+                Application.DoEvents();
+                for (int round = 1; round <= 5; round++)
+                {
+                    Click(new Point(other.Left + other.Width / 2, other.Top + other.Height / 2));
+                    Wait(700, null);
+                    bool started = GetForegroundWindow() == other.Handle;
+                    bool wasBehind = IsInFront(other.Handle, clock);
+
+                    Point? place = FreePlace(desktop);
+                    if (place == null) { Fail("no free place on the desktop"); return; }
+                    Click(place.Value);
+                    int wrong = 0;
+                    Wait(1500, () => { if (IsInFront(clock, other.Handle)) wrong++; });
+                    IntPtr active = GetForegroundWindow();
+                    Console.WriteLine(
+                        "click {0} at {1}: window was active {2}, clock was behind {3}, "
+                            + "now active {4}, clock in front {5} (seen {6} times)",
+                        round, place, started, wasBehind, NameOf(active),
+                        IsInFront(clock, other.Handle), wrong
+                    );
+                    if (!started || active != desktop) Fail("the clicks didn't work");
+                    if (wrong > 0 || !wasBehind) Fail("a click raises the clock over other windows");
+                    if (IsInFront(desktop, clock)) Fail("the clock went behind the desktop");
+                }
+            }
+        }
+
+        static void Wait(int milliseconds, Action look)
+        {
+            DateTime end = DateTime.UtcNow.AddMilliseconds(milliseconds);
+            while (DateTime.UtcNow < end)
+            {
+                Application.DoEvents();
+                if (look != null) look();
+                System.Threading.Thread.Sleep(5);
+            }
         }
 
         static void Running(string folder)
