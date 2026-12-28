@@ -84,6 +84,7 @@ jobs:
             ps -o rss= -p "$(pgrep -x "$NAME")" | awk -v n="$1" '{ print n ": " int($1 / 1024) " MB" }'
             screencapture -x "screenshots/$1.png" || true
             swift tests/check-clock.swift "$NAME" "$1"
+            swift tests/check-order.swift "$NAME" "$1"
             killall "$NAME"
             sleep 2
           }
@@ -91,6 +92,7 @@ jobs:
           defaults write "$ID" messageDirection right
           defaults write "$ID" clockZoom percent75
           defaults write "$ID" theme black
+          defaults write "$ID" clockBehindIcons -bool false
           check right-75-black
           defaults write "$ID" messageDirection bottom
           defaults write "$ID" customMessage 'Hello\nWorld'

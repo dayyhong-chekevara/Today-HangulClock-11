@@ -142,6 +142,9 @@ namespace HangulClock
         public static void KeepOnDesktop(ICollection<IntPtr> windows)
         {
             IntPtr desktop = FindDesktop();
+            // Explorer is restarting, the app hears about it when it is back
+            if (desktop == IntPtr.Zero) return;
+
             IntPtr inFront = GetWindow(desktop, GW_HWNDPREV);
             int inPlace = 0;
             while (windows.Contains(inFront) && IsWindowVisible(inFront))

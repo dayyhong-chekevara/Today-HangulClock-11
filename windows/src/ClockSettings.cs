@@ -204,6 +204,10 @@ namespace HangulClock
             {
                 return fallback;
             }
+            catch (OverflowException)
+            {
+                return fallback;
+            }
         }
 
         void Save(string name, object value)

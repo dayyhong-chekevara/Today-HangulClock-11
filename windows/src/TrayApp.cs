@@ -75,9 +75,10 @@ namespace HangulClock
             };
             activeWindowChanged = (hook, kind, window, item, child, thread, time) =>
             {
-                clocks.KeepOnDesktop();
-                // the desktop may still be on its way
+                // Not at once: a click raises the desktop for a moment, and the clock
+                // must not follow it over other windows. Win+D takes some time.
                 orderChecks = 8;
+                orderTimer.Stop();
                 orderTimer.Start();
             };
             activeWindowHook = Native.WhenActiveWindowChanges(activeWindowChanged);
